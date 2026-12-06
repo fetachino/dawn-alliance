@@ -306,7 +306,6 @@
 
       var consent = form.querySelector("input[name=consent]");
       if (consent && !consent.checked) {
-        setError("f-name", "");
         valid = false;
         if (note) note.textContent = "Please agree to the data policy before sending.";
         consent.focus();
