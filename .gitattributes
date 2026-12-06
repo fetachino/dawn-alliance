@@ -3,5 +3,6 @@
 *.png binary
 *.ico binary
 *.woff2 binary
+*.ics text eol=crlf
 
 css/main.css linguist-generated=true
