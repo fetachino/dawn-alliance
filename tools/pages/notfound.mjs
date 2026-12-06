@@ -1,0 +1,21 @@
+export default {
+  out: "404.html",
+  nav: "404",
+  title: "Page not found — Dawn Alliance",
+  description: "That page is not here. Try the record, the newsroom or the search.",
+  body: [
+    '<section class="section notfound">',
+    '  <div class="shell notfound__inner">',
+    '    <p class="notfound__code">404</p>',
+    '    <h1 class="notfound__title">This page has not been built yet.</h1>',
+    '    <p class="notfound__text">Which is the honest answer, and not one we would accept from a ministry. Whatever you were looking for, it is probably one of these.</p>',
+    '    <div class="notfound__actions">',
+    '      <a class="btn btn--solid" href="{{B}}">The home page</a>',
+    '      <a class="btn btn--ghost" href="{{B}}#record">The record</a>',
+    '      <a class="btn btn--ghost" href="{{B}}news/">Newsroom</a>',
+    "    </div>",
+    '    <p class="notfound__hint">Or press <kbd>/</kbd> to search the site.</p>',
+    "  </div>",
+    "</section>",
+  ].join("\n"),
+};

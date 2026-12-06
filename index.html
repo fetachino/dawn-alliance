@@ -11,10 +11,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dawn Alliance">
   <meta property="og:title" content="Dawn Alliance — The work continues">
-  <meta property="og:description" content="Five years in government. 543 projects, 612 villages on piped water, 1,840 km of road, 118,000 jobs. The record, region by region.">
+  <meta property="og:description" content="The Dawn Alliance is the governing party of the Republic of Solanga. Five years of record: water, power, roads, clinics, schools and jobs — region by region.">
   <meta property="og:image" content="assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://fetachino.github.io/dawn-alliance/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,31 +29,57 @@
   <link rel="stylesheet" href="css/main.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="page page--home">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="utility">
     <div class="shell utility__inner">
       <p class="utility__place"><span class="utility__dot" aria-hidden="true"></span>Republic of Solanga</p>
       <p class="utility__date">General election · 14 February 2027</p>
-      <p class="utility__links"><a href="#news">Press office</a><a href="#join">Branches</a><span class="utility__lang">English</span></p>
+      <p class="utility__links">
+        <button class="utility__search" type="button" data-search-open aria-haspopup="dialog"><span class="utility__glass" aria-hidden="true"></span>Search</button>
+        <a href="#news">Press office</a>
+        <a href="engage/">Branches</a>
+        <span class="utility__lang">English</span>
+      </p>
     </div>
   </div>
 
   <header class="masthead" data-masthead>
     <div class="shell masthead__inner">
-      <a class="brand" href="#top" aria-label="Dawn Alliance — home">
+      <a class="brand" href="" aria-label="Dawn Alliance — home">
         <img class="brand__mark" src="assets/emblem.svg" alt="" width="52" height="55">
         <span class="brand__type"><span class="brand__a">Dawn</span>&nbsp;<span class="brand__b">Alliance</span></span>
       </a>
       <nav class="nav" aria-label="Primary">
         <ul class="nav__list">
-          <li><a href="#party">The party</a></li>
-          <li><a href="#record">Our record</a></li>
-          <li><a href="#regions">Regions</a></li>
-          <li><a href="#leader">Leadership</a></li>
-          <li><a href="#policy">Policy</a></li>
-          <li><a href="#news">News</a></li>
+        <li class="nav__item nav__item--menu">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel-party" data-nav-toggle>The party<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__panel" id="nav-panel-party" data-nav-panel hidden>
+            <ul>
+          <li><a href="about/">Our story<span>Founded in 2016 by fourteen organisations</span></a></li>
+          <li><a href="leadership/">Leadership<span>The president and the secretariat</span></a></li>
+          <li><a href="assembly/">The Assembly<span>Sixty-one members, by constituency</span></a></li>
+          <li><a href="wings/">The wings<span>Women, youth and students</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a href="#record">The record</a></li>
+        <li class="nav__item"><a href="manifesto/">Manifesto</a></li>
+        <li class="nav__item"><a href="news/">News</a></li>
+        <li class="nav__item"><a href="events/">Events</a></li>
+        <li class="nav__item nav__item--menu">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel-take-part" data-nav-toggle>Take part<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__panel" id="nav-panel-take-part" data-nav-panel hidden>
+            <ul>
+          <li><a href="#join">Join the Alliance<span>Membership from 2,000 sana a year</span></a></li>
+          <li><a href="engage/">Find a bureau<span>Nineteen offices, seven regions</span></a></li>
+          <li><a href="ambassador/">Digital ambassador<span>Carry the record online</span></a></li>
+          <li><a href="app/">Member app<span>Your card, your branch, your record</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a href="contact/">Contact</a></li>
         </ul>
       </nav>
       <a class="btn btn--join" href="#join">Join the Alliance</a>
@@ -63,19 +90,35 @@
     </div>
     <div class="mobile" id="mobile-menu" hidden data-mobile-menu>
       <ul class="mobile__list">
-        <li><a href="#party">The party</a></li>
-        <li><a href="#record">Our record</a></li>
-        <li><a href="#regions">Regions</a></li>
-        <li><a href="#leader">Leadership</a></li>
-        <li><a href="#policy">Policy</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a class="btn btn--solid" href="#join">Join the Alliance</a></li>
+        <li class="mobile__group">
+          <p class="mobile__label">The party</p>
+          <ul>
+            <li><a href="about/">Our story</a></li>
+            <li><a href="leadership/">Leadership</a></li>
+            <li><a href="assembly/">The Assembly</a></li>
+            <li><a href="wings/">The wings</a></li>
+          </ul>
+        </li>
+        <li><a href="#record">The record</a></li>
+        <li><a href="manifesto/">Manifesto</a></li>
+        <li><a href="news/">News</a></li>
+        <li><a href="events/">Events</a></li>
+        <li class="mobile__group">
+          <p class="mobile__label">Take part</p>
+          <ul>
+            <li><a href="#join">Join the Alliance</a></li>
+            <li><a href="engage/">Find a bureau</a></li>
+            <li><a href="ambassador/">Digital ambassador</a></li>
+            <li><a href="app/">Member app</a></li>
+          </ul>
+        </li>
+        <li><a href="contact/">Contact</a></li>
+        <li class="mobile__cta"><a class="btn btn--solid" href="#join">Join the Alliance</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main">
-
     <section class="hero" id="top">
       <div class="shell hero__grid">
         <div class="hero__copy">
@@ -342,12 +385,12 @@
             <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Newsroom</p>
             <h2 class="display">From the press office.</h2>
           </div>
-          <a class="link" href="#news">All statements and notices</a>
+          <a class="link" href="news/">All statements and notices</a>
         </header>
         <ul class="news__list">
-          <li class="item"><a href="#news"><time datetime="2026-12-02">2 December 2026</time><span class="item__kind">Statement</span><h3>On the publication of the voters’ register</h3><p>The register is now open for inspection in every regional office until 20 January. We have asked the Electoral Commission to publish the audit trail in full.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
-          <li class="item"><a href="#news"><time datetime="2026-11-17">17 November 2026</time><span class="item__kind">Report</span><h3>Five years: the 2026 audit, in numbers</h3><p>214 commitments, 187 delivered, 27 in progress. The full audit, the contract register and the regional breakdown are published together.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
-          <li class="item"><a href="#news"><time datetime="2026-10-28">28 October 2026</time><span class="item__kind">Notice</span><h3>Nominations open for the National Assembly</h3><p>Nominations close on 15 January. Every candidate must publish a declaration of assets within seven days of selection.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
+          <li class="item"><a href="news/2027-congress-notice/"><time datetime="2026-11-09">9 November 2026</time><span class="item__kind">Notice</span><h3>Notice of the 2027 congress</h3><p>Nominations for the leadership and the secretariat close on 15 January. Every candidate publishes a declaration of assets within seven days of selection.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
+          <li class="item"><a href="news/2026-audit-published/"><time datetime="2026-12-04">4 December 2026</time><span class="item__kind">Record</span><h3>The 2026 audit is published in full</h3><p>214 commitments, 187 delivered, 27 in progress. The full audit, the contract register and the regional breakdown are published together.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
+          <li class="item"><a href="news/fouta-water-statement/"><time datetime="2026-11-27">27 November 2026</time><span class="item__kind">Statement</span><h3>Statement on the water dispute in Fouta</h3><p>The Saré pipeline serves 41 villages and 63,000 people. We have asked the regulator to publish the inspection reports in full.</p><span class="item__arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
@@ -387,6 +430,7 @@
       </div>
     </section>
 
+  
   </main>
 
   <footer class="footer">
@@ -395,12 +439,19 @@
         <img src="assets/emblem.svg" alt="" width="56" height="59">
         <p class="footer__word"><span>Dawn</span> <span>Alliance</span></p>
         <p class="footer__place">Republic of Solanga</p>
+        <ul class="footer__social">
+          <li><a href="social/#facebook" aria-label="Dawn Alliance on Facebook">Facebook</a></li>
+          <li><a href="social/#x" aria-label="Dawn Alliance on X">X</a></li>
+          <li><a href="social/#instagram" aria-label="Dawn Alliance on Instagram">Instagram</a></li>
+          <li><a href="social/#tiktok" aria-label="Dawn Alliance on TikTok">TikTok</a></li>
+          <li><a href="social/#youtube" aria-label="Dawn Alliance on YouTube">YouTube</a></li>
+        </ul>
       </div>
       <nav class="footer__nav" aria-label="Footer">
-        <div><h4>The party</h4><ul><li><a href="#party">Our story</a></li><li><a href="#leader">Leadership</a></li><li><a href="#leader">Secretariat</a></li><li><a href="#party">Congress</a></li></ul></div>
-        <div><h4>The record</h4><ul><li><a href="#record">In numbers</a></li><li><a href="#ledger">The ledger</a></li><li><a href="#regions">By region</a></li><li><a href="#news">2026 audit</a></li></ul></div>
-        <div><h4>Get involved</h4><ul><li><a href="#join">Join</a></li><li><a href="#join">Volunteer</a></li><li><a href="#join">Branches</a></li><li><a href="#join">Donate</a></li></ul></div>
-        <div><h4>Press</h4><ul><li><a href="#news">Newsroom</a></li><li><a href="#news">Statements</a></li><li><a href="#news">Media kit</a></li><li><a href="mailto:press@dawnalliance.sl">Contact</a></li></ul></div>
+        <div><h4>The party</h4><ul><li><a href="about/">Our story</a></li><li><a href="leadership/">Leadership</a></li><li><a href="assembly/">The Assembly</a></li><li><a href="wings/">The wings</a></li></ul></div>
+        <div><h4>The record</h4><ul><li><a href="#record">In numbers</a></li><li><a href="#ledger">The ledger</a></li><li><a href="#regions">By region</a></li><li><a href="manifesto/">The manifesto</a></li></ul></div>
+        <div><h4>Take part</h4><ul><li><a href="#join">Join</a></li><li><a href="engage/">Find a bureau</a></li><li><a href="events/">Events</a></li><li><a href="ambassador/">Ambassador</a></li></ul></div>
+        <div><h4>Press</h4><ul><li><a href="news/">Newsroom</a></li><li><a href="news/#statements">Statements</a></li><li><a href="contact/">Contact</a></li><li><a href="mailto:press@dawnalliance.sl">press@dawnalliance.sl</a></li></ul></div>
       </nav>
     </div>
     <div class="shell footer__legal">
@@ -408,5 +459,26 @@
       <p>© <span data-year>2026</span> Dawn Alliance. Solanga, its regions and its institutions are fictional; this site is a design demonstration.</p>
     </div>
   </footer>
+
+  <dialog class="search" data-search-dialog aria-label="Search this site">
+    <form class="search__form" method="dialog" role="search">
+      <label class="search__label" for="q">Search the Alliance</label>
+      <input class="search__input" id="q" type="search" name="q" placeholder="Water, Kélimane, manifesto, bursary…" autocomplete="off" data-search-input>
+    </form>
+    <div class="search__results" data-search-results><p class="search__hint">Type a word. Results come from every page of this site.</p></div>
+    <button class="search__close" type="button" data-search-close aria-label="Close search">Close</button>
+  </dialog>
+
+  <aside class="ask" data-ask hidden aria-label="Ask the record">
+    <div class="ask__head"><p class="ask__title">Ask the record</p><button class="ask__close" type="button" data-ask-close aria-label="Close">×</button></div>
+    <div class="ask__log" data-ask-log aria-live="polite"></div>
+    <form class="ask__form" data-ask-form>
+      <label class="sr-only" for="ask-q">Your question</label>
+      <input class="ask__input" id="ask-q" type="text" name="q" placeholder="What did you build in Kélimane?" autocomplete="off" data-ask-input>
+      <button class="ask__send" type="submit">Ask</button>
+    </form>
+  </aside>
+  <button class="ask-open" type="button" data-ask-open aria-expanded="false" aria-controls="ask"><span class="ask-open__dot" aria-hidden="true"></span>Ask the record</button>
+
 </body>
 </html>

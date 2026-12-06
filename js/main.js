@@ -106,24 +106,543 @@
     ".leader__copy",
     ".region__panel",
     ".map__frame",
-    ".secretariat li"
+    ".secretariat li",
+    ".statline",
+    ".timeline__item",
+    ".person",
+    ".wing",
+    ".post",
+    ".feature",
+    ".event",
+    ".chapter",
+    ".bureau",
+    ".ally",
+    ".bloc",
+    ".tier",
+    ".step--mid",
+    ".rule",
+    ".about__intro",
+    ".profile",
+    ".split",
+    ".download",
+    ".calendar-bar",
+    ".form",
+    ".channel",
+    ".mcard"
   ];
-  var revealTargets = document.querySelectorAll(revealGroups.join(","));
-  if (revealTargets.length && "IntersectionObserver" in window && !reduced) {
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  // Anything the page marks with data-reveal is observed, and so is every
+  // group above. If anything goes wrong, everything is revealed at once.
+  var revealAll = function () {
+    document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+  };
+  try {
+    var revealTargets = Array.prototype.slice.call(
+      document.querySelectorAll(revealGroups.concat(["[data-reveal]"]).join(","))
     );
-    revealTargets.forEach(function (el, i) {
-      el.setAttribute("data-reveal", "");
-      el.style.transitionDelay = Math.min((i % 4) * 70, 210) + "ms";
-      revealObserver.observe(el);
+    var pending = revealTargets.filter(function (el) { return !el.classList.contains("is-in"); });
+    if (pending.length && "IntersectionObserver" in window) {
+      if (reduced) {
+        revealAll();
+      } else {
+        var revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-in");
+              revealObserver.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -4% 0px", threshold: 0 }
+        );
+        pending.forEach(function (el, i) {
+          el.setAttribute("data-reveal", "");
+          el.style.transitionDelay = Math.min((i % 4) * 60, 180) + "ms";
+          revealObserver.observe(el);
+        });
+      }
+    } else {
+      revealAll();
+    }
+  } catch (err) {
+    revealAll();
+  }
+
+  /* Every link and fetch on the site is resolved from the page depth. */
+  var SITE_ROOT = (function () {
+    var css = document.querySelector('link[rel="stylesheet"]');
+    var href = css ? css.getAttribute("href") : "";
+    return href.replace(/css\/main\.css$/, "");
+  })();
+
+  /* Published answers — every line is a fact printed elsewhere on this site. */
+  var ANSWERS = [
+    { keys: ["water", "piped", "villages", "tap"], text: "612 villages are on piped water, up from 94 in 2021, with 128 of them in Kélimane and 26 in the Îles. 1.9 million people now live within 500 metres of a standpipe.", href: "#record", label: "See the record" },
+    { keys: ["power", "electricity", "energy", "mwh", "solar", "blackout", "blackouts"], text: "Installed capacity is 1,020 MW, up from 480 MW; 340 MW of it is solar, including the Ndamba solar field. Blackouts are down 78 per cent since 2021.", href: "manifesto/#energy-water", label: "Read the energy chapter" },
+    { keys: ["road", "roads", "highway", "paved"], text: "2,310 km of paved road in 2021, 4,150 km in 2026 — the ministry’s figure, not ours. The Kélimane–Ndamba highway cut the journey from 9 hours to 3 hours 20.", href: "manifesto/#infrastructure", label: "Read the infrastructure chapter" },
+    { keys: ["clinics", "clinic", "health", "hospital", "mortality"], text: "96 clinics have opened since 2022. Under-five mortality is down 31 per cent and 214,000 mothers are seen by a trained midwife each year.", href: "manifesto/#health", label: "Read the health chapter" },
+    { keys: ["jobs", "unemployment", "work", "employment"], text: "118,000 formal jobs have been recorded since 2022. Youth unemployment fell from 38 to 26 per cent, and growth stands at 6.1 per cent.", href: "manifesto/#economy", label: "Read the economy chapter" },
+    { keys: ["promises", "commitments", "manifesto", "delivered", "abandoned"], text: "214 commitments were made. 187 are delivered, 27 are in progress, and none has been abandoned — every missed deadline is published with the name of the ministry that missed it.", href: "manifesto/", label: "Read the manifesto" },
+    { keys: ["join", "membership", "member", "fee", "subscribe"], text: "Membership costs 2,000 sana a year. There are 28,400 members, and no one is turned away for the fee: branch treasurers record waivers without a name.", href: "#join", label: "Join the Alliance" },
+    { keys: ["branch", "branches", "bureau", "bureaus", "office", "offices", "find"], text: "There are 214 branches and 19 bureaus across the seven regions. Every branch meets on the first Saturday of the month at ten.", href: "engage/", label: "Find your bureau" },
+    { keys: ["congress", "event", "events", "meeting", "calendar"], text: "The third party congress is on 12 December 2026 at the Kélimane convention centre. The next nine events are on the events page, and can be added to a calendar.", href: "events/", label: "See the calendar" },
+    { keys: ["play due", "founded", "history", "started", "start"], text: "The Dawn Alliance was founded in March 2016 by fourteen organisations, and has been in government since 17 January 2022.", href: "about/", label: "Read our story" },
+    { keys: ["ledger", "contract", "contracts", "budget", "spend", "spent"], text: "Every contract above 50 million sana is published within thirty days. The audit of November 2026 is in the newsroom, with the contract numbers attached.", href: "news/2026-audit-published/", label: "Read the audit" },
+    { keys: ["assembly", "mp", "member of parliament", "seats", "parliament"], text: "The Alliance holds 61 of the 91 seats in the National Assembly. With three allied groups — Coastal Union, Rural Accord and the Independent Group of Seven — the government bloc holds 77 seats, a majority of 31 and four short of the two-thirds an amendment needs.", href: "assembly/", label: "See the Assembly" },
+    { keys: ["election", "vote", "voting", "2027"], text: "The next general election is on 14 February 2027. This site is a design demonstration; it registers nobody and asks nobody for a vote.", href: "contact/", label: "Contact the party" },
+    { keys: ["app", "card", "phone", "member app"], text: "The member app carries your card, your branch minutes and the record, and works offline. Every member also receives a printed card at the branch.", href: "app/", label: "Open the member app" }
+  ];
+
+  /* Utility ----------------------------------------------------------- */
+  var yearEl = document.querySelector("[data-year]");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var feedback = function (el, message) {
+    if (!el) return;
+    var original = el.getAttribute("data-label") || el.textContent;
+    el.setAttribute("data-label", original);
+    el.textContent = message;
+    window.setTimeout(function () { el.textContent = original; }, 2600);
+  };
+
+  var copyText = function (text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+    }
+    return Promise.resolve(false);
+  };
+
+  document.addEventListener("click", function (event) {
+    var copyBtn = event.target.closest("[data-copy]");
+    if (!copyBtn) return;
+    var text = copyBtn.getAttribute("data-copy");
+    if (!text) return;
+    copyText(text).then(function (ok) {
+      feedback(copyBtn, ok ? "Copied" : "Select and copy");
+    });
+  });
+
+  document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyText(window.location.href).then(function (ok) {
+        feedback(btn, ok ? "Link copied" : "Copy the address bar");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-print]").forEach(function (btn) {
+    btn.addEventListener("click", function () { window.print(); });
+  });
+
+  /* Nav menus --------------------------------------------------------- */
+  var toggles = document.querySelectorAll("[data-nav-toggle]");
+  var closeMenus = function (except) {
+    toggles.forEach(function (btn) {
+      if (btn === except) return;
+      btn.setAttribute("aria-expanded", "false");
+      var p = document.getElementById(btn.getAttribute("aria-controls"));
+      if (p) p.hidden = true;
+    });
+  };
+  toggles.forEach(function (btn) {
+    var panelId = btn.getAttribute("aria-controls");
+    var panelEl = document.getElementById(panelId);
+    if (!panelEl) return;
+    var open = function (state) {
+      btn.setAttribute("aria-expanded", String(state));
+      panelEl.hidden = !state;
+    };
+    btn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var next = btn.getAttribute("aria-expanded") !== "true";
+      closeMenus(btn);
+      open(next);
+    });
+    btn.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" && btn.getAttribute("aria-expanded") !== "true") {
+        event.preventDefault();
+        closeMenus(btn);
+        open(true);
+        var first = panelEl.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+    panelEl.addEventListener("click", function (event) {
+      if (event.target.closest("a")) open(false);
+    });
+    panelEl.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      open(false);
+      btn.focus();
+    });
+    btn.addEventListener("mouseenter", function () {
+      if (window.matchMedia("(hover: hover)").matches) { closeMenus(btn); open(true); }
+    });
+    var host = btn.closest(".nav__item");
+    if (host) {
+      host.addEventListener("mouseleave", function () {
+        if (window.matchMedia("(hover: hover)").matches) open(false);
+      });
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nav__item--menu")) closeMenus(null);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenus(null);
+  });
+
+  /* Search ------------------------------------------------------------ */
+  var dialogEl = document.querySelector("[data-search-dialog]");
+  var searchInput = document.querySelector("[data-search-input]");
+  var searchResults = document.querySelector("[data-search-results]");
+  var index = null;
+  var loadIndex = function () {
+    if (index) return Promise.resolve(index);
+    return fetch(SITE_ROOT + "search.json")
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (data) { index = data; return index; })
+      .catch(function () { index = []; return index; });
+  };
+  var renderResults = function (query) {
+    if (!searchResults) return;
+    var q = query.trim().toLowerCase();
+    if (q.length < 2) {
+      searchResults.innerHTML = '<p class="search__hint">Two letters is enough. Results come from every page of this site.</p>';
+      return;
+    }
+    var words = q.split(/\s+/).filter(Boolean);
+    var hits = (index || [])
+      .map(function (page) {
+        var hay = (page.title + " " + page.text).toLowerCase();
+        var score = 0;
+        words.forEach(function (w) {
+          if (page.title.toLowerCase().indexOf(w) > -1) score += 6;
+          if (hay.indexOf(w) > -1) score += 1;
+        });
+        return { page: page, score: score };
+      })
+      .filter(function (hit) { return hit.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, 8);
+    if (!hits.length) {
+      searchResults.innerHTML = '<p class="search__hint">Nothing on this site matches that. Try a region, a number, or “water”.</p>';
+      return;
+    }
+    searchResults.innerHTML = hits.map(function (hit) {
+      var page = hit.page;
+      var body = page.text;
+      var at = body.toLowerCase().indexOf(words[0]);
+      var from = Math.max(0, at - 70);
+      var snippet = (from > 0 ? "…" : "") + body.slice(from, from + 170).trim() + "…";
+      return '<a class="search__result" href="' + SITE_ROOT + page.path + '">' +
+        '<span class="search__kind">' + page.kind + "</span>" +
+        '<span class="search__title">' + page.title + "</span>" +
+        '<span class="search__snippet">' + snippet + "</span></a>";
+    }).join("");
+  };
+  var openSearch = function () {
+    if (!dialogEl || typeof dialogEl.showModal !== "function") return;
+    dialogEl.showModal();
+    if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+    loadIndex().then(function () { renderResults(""); });
+  };
+  document.querySelectorAll("[data-search-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openSearch(); });
+  });
+  var searchClose = document.querySelector("[data-search-close]");
+  if (searchClose) searchClose.addEventListener("click", function () { if (dialogEl) dialogEl.close(); });
+  if (searchInput) {
+    var debounce = null;
+    searchInput.addEventListener("input", function () {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(function () { renderResults(searchInput.value); }, 110);
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "/" ) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (dialogEl && dialogEl.open) return;
+    event.preventDefault();
+    openSearch();
+  });
+
+  /* Ask the record ---------------------------------------------------- */
+  var ask = document.querySelector("[data-ask]");
+  var askOpen = document.querySelector("[data-ask-open]");
+  var askForm = document.querySelector("[data-ask-form]");
+  var askLog = document.querySelector("[data-ask-log]");
+  var askInput = document.querySelector("[data-ask-input]");
+
+  var setAsk = function (open) {
+    if (!ask) return;
+    ask.hidden = !open;
+    if (askOpen) {
+      askOpen.setAttribute("aria-expanded", String(open));
+      askOpen.hidden = open;
+    }
+    document.documentElement.classList.toggle("ask-open", open);
+    if (open && askInput) { askInput.value = ""; askInput.focus(); }
+  };
+  if (askOpen) askOpen.addEventListener("click", function () { setAsk(true); });
+  var askClose = document.querySelector("[data-ask-close]");
+  if (askClose) askClose.addEventListener("click", function () { setAsk(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && ask && !ask.hidden) { setAsk(false); if (askOpen) askOpen.focus(); }
+  });
+
+  var matchAnswer = function (question) {
+    var q = question.toLowerCase();
+    var best = null;
+    ANSWERS.forEach(function (item) {
+      var score = 0;
+      item.keys.forEach(function (key) {
+        var parts = key.toLowerCase().split(" ");
+        var hits = parts.filter(function (p) { return q.indexOf(p) > -1; }).length;
+        if (hits === parts.length) score += parts.length * 3;
+        else if (hits) score += hits;
+      });
+      if (score > 0 && (!best || score > best.score)) best = { item: item, score: score };
+    });
+    return best && best.score >= 3 ? best.item : null;
+  };
+
+  var addAsk = function (who, html) {
+    if (!askLog) return;
+    var el = document.createElement("div");
+    el.className = "ask__msg ask__msg--" + who;
+    el.innerHTML = html;
+    askLog.appendChild(el);
+    askLog.scrollTop = askLog.scrollHeight;
+  };
+
+  if (askForm) {
+    askForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var question = askInput ? askInput.value.trim() : "";
+      if (!question) return;
+      addAsk("q", question.replace(/[<>&]/g, ""));
+      var answer = matchAnswer(question);
+      if (answer) {
+        addAsk("a", answer.text + ' <a href="' + SITE_ROOT + answer.href + '">' + answer.label + "</a>");
+      } else {
+        addAsk(
+          "a",
+          "I can only answer from what this site publishes: the record by region, the manifesto, the Assembly, the calendar, the bureaus and the audit. " +
+          'Try asking about water, clinics, roads, jobs, or a region. Everything else is at <a href="' + SITE_ROOT + 'news/">the newsroom</a>.'
+        );
+      }
+      if (askInput) askInput.value = "";
+    });
+  }
+
+  /* Assembly directory ------------------------------------------------ */
+  var dir = document.querySelector("[data-dir]");
+  if (dir) {
+    var dirBody = dir.querySelector("[data-dir-body]");
+    var dirSearch = dir.querySelector("[data-dir-search]");
+    var dirCount = dir.querySelector("[data-dir-count]");
+    var dirEmpty = dir.querySelector("[data-dir-empty]");
+    var dirChips = dir.querySelectorAll("[data-dir-region]");
+    var rows = dirBody ? Array.prototype.slice.call(dirBody.querySelectorAll("tr")) : [];
+    var region = "all";
+
+    var applyDir = function () {
+      var q = dirSearch ? dirSearch.value.trim().toLowerCase() : "";
+      var shown = 0;
+      rows.forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        var okRegion = region === "all" || row.getAttribute("data-region") === region;
+        var okText = !q || text.indexOf(q) > -1;
+        var show = okRegion && okText;
+        row.hidden = !show;
+        if (show) shown += 1;
+      });
+      if (dirCount) dirCount.textContent = shown + (shown === 1 ? " member" : " members");
+      if (dirEmpty) dirEmpty.hidden = shown !== 0;
+    };
+
+    if (dirSearch) {
+      dirSearch.addEventListener("input", applyDir);
+      var rowsAll = rows.length;
+      dirSearch.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") { dirSearch.value = ""; applyDir(); }
+      });
+      if (dirCount && !rowsAll) dirCount.textContent = "0 members";
+    }
+    dirChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        region = chip.getAttribute("data-dir-region");
+        dirChips.forEach(function (other) { other.classList.toggle("is-on", other === chip); });
+        applyDir();
+      });
+    });
+    applyDir();
+  }
+
+  /* Newsroom filters -------------------------------------------------- */
+  var postChips = document.querySelectorAll("[data-post-filter]");
+  if (postChips.length) {
+    var posts = document.querySelectorAll("[data-posts] [data-kind]");
+    var postsEmpty = document.querySelector("[data-posts-empty]");
+    postChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var want = chip.getAttribute("data-post-filter");
+        postChips.forEach(function (other) { other.classList.toggle("is-on", other === chip); });
+        var shown = 0;
+        posts.forEach(function (post) {
+          var show = want === "all" || post.getAttribute("data-kind") === want;
+          post.hidden = !show;
+          if (show) shown += 1;
+        });
+        if (postsEmpty) postsEmpty.hidden = shown !== 0;
+      });
+    });
+  }
+
+  /* Bureau finder ----------------------------------------------------- */
+  var finder = document.querySelector("[data-finder]");
+  if (finder) {
+    var finderSelect = finder.querySelector("[data-finder-select]");
+    var finderList = finder.querySelector("[data-finder-list]");
+    var finderCount = finder.querySelector("[data-finder-count]");
+    var finderEmpty = finder.querySelector("[data-finder-empty]");
+    var bureaus = finderList ? Array.prototype.slice.call(finderList.querySelectorAll("[data-bureau]")) : [];
+    var applyFinder = function () {
+      var want = finderSelect ? finderSelect.value : "all";
+      var shown = 0;
+      bureaus.forEach(function (bureau) {
+        var show = want === "all" || bureau.getAttribute("data-region") === want;
+        bureau.hidden = !show;
+        if (show) shown += 1;
+      });
+      if (finderCount) finderCount.textContent = shown + (shown === 1 ? " bureau" : " bureaus");
+      if (finderEmpty) finderEmpty.hidden = shown !== 0;
+    };
+    if (finderSelect) finderSelect.addEventListener("change", applyFinder);
+    applyFinder();
+  }
+
+  /* Row links --------------------------------------------------------- */
+  document.querySelectorAll("[data-rowlink]").forEach(function (row) {
+    row.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
+      var href = row.getAttribute("data-rowlink");
+      if (href) window.location.href = href;
+    });
+  });
+
+  /* Generic forms ------------------------------------------------------ */
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var isEmail = function (value) { return emailPattern.test(value); };
+
+  document.querySelectorAll("[data-form]").forEach(function (formEl) {
+    var note = formEl.querySelector("[data-form-note]");
+    var submit = formEl.querySelector('button[type="submit"]');
+
+    var setError = function (id, message) {
+      var target = formEl.querySelector('[data-error-for="' + id + '"]');
+      if (target) target.textContent = message || "";
+      var input = id ? formEl.querySelector("#" + CSS.escape(id)) : null;
+      if (input) {
+        if (message) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+    };
+
+    formEl.addEventListener("input", function (event) {
+      var field = event.target.closest(".field, .check");
+      if (field) {
+        var error = field.querySelector(".field__error");
+        if (error) error.textContent = "";
+      }
+      if (event.target.id) setError(event.target.id, "");
+    });
+
+    formEl.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var problems = [];
+      formEl.querySelectorAll("input, select, textarea").forEach(function (input) {
+        if (input.name === "company") return;
+        if (input.type === "checkbox") {
+          if (input.required || input.name === "consent") {
+            var id = input.id || input.name;
+            if (!input.checked) {
+              var msg = input.name === "consent"
+                ? "Please agree before sending."
+                : "Please tick this box.";
+              setError(id, msg);
+              problems.push(input);
+            } else setError(id, "");
+          }
+          return;
+        }
+        if (!input.required) return;
+        var value = input.value.trim();
+        var message = "";
+        if (!value) message = "This field is needed.";
+        else if (input.type === "email" && !isEmail(value)) message = "That email address does not look complete.";
+        else if (input.name === "phone" && value.replace(/[^\d]/g, "").length < 7) message = "A number we can reach you on, with the country code.";
+        else if (input.name === "name" && value.length < 2) message = "Please give us a name to reply to.";
+        setError(input.id || input.name, message);
+        if (message) problems.push(input);
+      });
+
+      if (problems.length) {
+        if (note) note.textContent = "";
+        problems[0].focus();
+        return;
+      }
+      if (note) {
+        var field = formEl.querySelector('input[name="name"]');
+        var who = field && field.value.trim() ? ", " + field.value.trim().split(" ")[0] : "";
+        note.textContent = "Thank you" + who + ". " + (formEl.getAttribute("data-done") ||
+          "In production this would reach the party office, and somebody would reply within a week. This demonstration site does not send or store anything.");
+      }
+      if (submit) {
+        submit.textContent = "Sent";
+        submit.disabled = true;
+        window.setTimeout(function () { submit.disabled = false; }, 2600);
+      }
+    });
+  });
+
+  /* Membership card ---------------------------------------------------- */
+  var member = document.querySelector("[data-member]");
+  if (member) {
+    var card = document.querySelector("[data-mcard]");
+    member.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = member.querySelector("#m-name");
+      var number = member.querySelector("#m-number");
+      var branch = member.querySelector("#m-branch");
+      var note = member.querySelector("[data-form-note]");
+      var ok = true;
+      [name, number, branch].forEach(function (input) {
+        var good = input && input.value.trim().length > 1;
+        var error = member.querySelector('[data-error-for="' + (input ? input.id : "") + '"]');
+        if (error) error.textContent = good ? "" : "Needed to draw the card.";
+        if (!good) ok = false;
+      });
+      if (!ok) {
+        if (name) name.focus();
+        return;
+      }
+      var digits = number.value.replace(/[^A-Za-z0-9-]/g, "");
+      var since = (digits.match(/(19|20)\d{2}/) || ["2016"])[0];
+      var draw = function (sel, value) {
+        var el = document.querySelector(sel);
+        if (el) el.textContent = value;
+      };
+      draw("[data-mcard-name]", name.value.trim());
+      draw("[data-mcard-branch]", branch.value.trim());
+      draw("[data-mcard-number]", digits);
+      draw("[data-mcard-since]", since);
+      if (card) {
+        card.style.transition = "none";
+        card.style.transform = "scale(0.985)";
+        window.setTimeout(function () { card.style.transition = "transform 0.45s ease"; card.style.transform = "scale(1)"; }, 40);
+      }
+      if (note) note.textContent = "Card redrawn " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + ". Nothing was sent anywhere.";
     });
   }
 

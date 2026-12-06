@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fetachino.github.io/dawn-alliance/sitemap.xml

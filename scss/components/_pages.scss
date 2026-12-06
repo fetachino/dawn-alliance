@@ -1,0 +1,2187 @@
+@use "../abstracts/core" as *;
+
+// Inner pages -----------------------------------------------------------
+// The home page is a sequence of coloured bands. Inner pages keep the same
+// paper, but they need a masthead of their own, long-form prose, and a set
+// of list and table patterns that can carry a lot of record without noise.
+
+.section--sand { background: $sand; }
+.section--tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+.section--flush { padding-top: 0; }
+
+.section--ink {
+  background: $ink;
+  color: $paper;
+
+  .section__title { color: $paper; }
+  .section__lede, .section__note { color: rgba(247, 244, 236, 0.64); }
+  .story__copy p, .story__text { color: rgba(247, 244, 236, 0.72); }
+  .link { color: $paper; }
+  .source { color: rgba(247, 244, 236, 0.44); }
+}
+
+.pagehead {
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid $line;
+  background: $paper;
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+
+  &__title {
+    margin-top: 0.9rem;
+    @include display(78, 800);
+    font-size: clamp(2.15rem, 5.4vw, 4.15rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  &__lede {
+    margin-top: 1.15rem;
+    max-width: 44rem;
+    font-family: $font-serif;
+    font-size: clamp(1.12rem, 1.5vw + 0.8rem, 1.42rem);
+    line-height: 1.45;
+    color: $ink-2;
+    text-wrap: pretty;
+  }
+
+  &__meta {
+    font-size: 0.66rem;
+    @include uppercase(0.14em);
+    color: $muted;
+    border-top: 1px solid $ink;
+    padding-top: 0.55rem;
+    max-width: 17rem;
+    line-height: 1.7;
+    @include mq(lg) { text-align: right; }
+  }
+}
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  @include uppercase(0.16em);
+  color: $muted;
+
+  a { color: $muted; transition: color 0.2s ease; &:hover { color: $red; } }
+  &__sep { color: $muted-light; }
+  [aria-current="page"] { color: $ink-2; }
+}
+
+.facts {
+  border-top: 1px solid $ink;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(6rem, 0.9fr) 1.1fr;
+    gap: 0.75rem;
+    padding-block: 0.62rem;
+    border-bottom: 1px solid $line;
+    align-items: baseline;
+  }
+
+  dt {
+    font-size: 0.63rem;
+    @include uppercase(0.12em);
+    color: $muted;
+  }
+
+  dd {
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-variation-settings: "wght" 500;
+    color: $ink;
+  }
+
+  &--sm {
+    dd { font-size: 0.83rem; }
+    > div { padding-block: 0.52rem; }
+  }
+
+  &--light {
+    border-top-color: rgba(247, 244, 236, 0.36);
+
+    > div { border-bottom-color: rgba(247, 244, 236, 0.16); }
+    dt { color: rgba(247, 244, 236, 0.46); }
+    dd { color: $paper; }
+  }
+}
+
+// About -----------------------------------------------------------------
+.about {
+  &__intro {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    @include mq(lg) { grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr); align-items: start; }
+  }
+
+  &__text p {
+    font-size: clamp(0.98rem, 0.3vw + 0.9rem, 1.05rem);
+    line-height: 1.72;
+    color: $ink-2;
+    max-width: 40rem;
+
+    + p { margin-top: 1.15rem; }
+  }
+
+  &__facts { padding-top: 0.2rem; }
+
+  &__note {
+    margin-top: 1rem;
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: $muted;
+  }
+}
+
+.timeline {
+  border-top: 1px solid $ink;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 0.35rem 1.25rem;
+    padding-block: clamp(1.1rem, 2vw, 1.5rem);
+    border-bottom: 1px solid rgba(7, 19, 28, 0.14);
+    @include mq(md) { grid-template-columns: 6rem 1fr; }
+  }
+
+  &__year {
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.08em);
+    color: $red;
+    padding-top: 0.18rem;
+  }
+
+  h3 {
+    font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+    font-weight: 600;
+    font-variation-settings: "wdth" 96, "wght" 600;
+  }
+
+  p {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: $muted;
+    max-width: 44rem;
+  }
+}
+
+.value__n {
+  font-size: 0.72rem;
+  @include uppercase(0.1em);
+  color: $red;
+  padding-top: 0.2rem;
+}
+
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  border-top: 1px solid $ink;
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  &__title {
+    @include display(72, 700);
+    font-size: clamp(1.55rem, 3vw, 2.45rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
+
+// Leadership ------------------------------------------------------------
+.profile {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+  @include mq(lg) { grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr); }
+
+  &__art {
+    background: $ink;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+
+    img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  }
+
+  &__caption {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid $ink;
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    font-variation-settings: "wght" 700;
+  }
+
+  &__role {
+    font-size: 0.7rem;
+    @include uppercase(0.1em);
+    color: $muted;
+  }
+
+  &__copy {
+    p {
+      margin-bottom: 1.1rem;
+      font-size: 1.01rem;
+      line-height: 1.72;
+      color: $ink-2;
+      max-width: 40rem;
+    }
+  }
+
+  &__title {
+    @include display(74, 700);
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    margin-block: 0.5rem 1.1rem;
+  }
+}
+
+.people {
+  border-top: 1px solid $ink;
+  display: grid;
+  @include mq(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 2.75rem); }
+  @include mq(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.person {
+  padding-block: clamp(1.15rem, 2vw, 1.5rem);
+  border-bottom: 1px solid rgba(7, 19, 28, 0.14);
+
+  &__n {
+    display: block;
+    font-size: 0.66rem;
+    @include uppercase(0.12em);
+    color: $red;
+  }
+
+  &__name {
+    margin-top: 0.35rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  &__role {
+    margin-top: 0.15rem;
+    font-size: 0.7rem;
+    @include uppercase(0.08em);
+    color: $blue-2;
+  }
+
+  &__note {
+    margin-top: 0.55rem;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: $muted;
+    max-width: 24rem;
+  }
+
+  &__since {
+    margin-top: 0.65rem;
+    font-size: 0.64rem;
+    @include uppercase(0.1em);
+    color: $muted-light;
+  }
+}
+
+// Tables ----------------------------------------------------------------
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 34rem;
+
+  caption { text-align: left; }
+
+  th, td {
+    padding: 0.72rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid $line;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 0.6rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.14em);
+    color: $muted;
+    border-bottom: 1px solid $ink;
+    white-space: nowrap;
+  }
+
+  tbody th { font-weight: 600; font-variation-settings: "wght" 600; }
+  tbody tr { transition: background 0.18s ease; }
+  tbody tr:hover { background: $sand; }
+
+  &__link {
+    font-size: 0.76rem;
+    border-bottom: 1px solid currentColor;
+    color: $blue-2;
+    white-space: nowrap;
+    &:hover { color: $red; }
+  }
+
+  &--dir {
+    min-width: 42rem;
+    th[scope="row"] { width: 24%; }
+  }
+}
+
+// Wings -----------------------------------------------------------------
+.wing {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid $ink;
+  @include mq(lg) { grid-template-columns: minmax(14rem, 0.6fr) minmax(0, 1.4fr); }
+
+  &__n {
+    font-size: 0.66rem;
+    @include uppercase(0.16em);
+    color: $red;
+  }
+
+  &__name {
+    margin-top: 0.4rem;
+    @include display(72, 700);
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  &__facts {
+    margin-top: 1.1rem;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.45rem;
+      border-bottom: 1px solid $line;
+    }
+
+    dt {
+      font-size: 0.64rem;
+      @include uppercase(0.1em);
+      color: $muted;
+    }
+
+    dd { font-size: 0.85rem; font-weight: 500; font-variation-settings: "wght" 500; }
+  }
+
+  &__lead {
+    font-family: $font-serif;
+    font-size: clamp(1.12rem, 1.4vw + 0.85rem, 1.35rem);
+    line-height: 1.45;
+    color: $ink-2;
+    max-width: 42rem;
+  }
+
+  &__list {
+    margin-top: 1.25rem;
+    border-top: 1px solid $line;
+
+    li {
+      padding: 0.65rem 0 0.65rem 1.35rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: $ink-2;
+      border-bottom: 1px solid $line-light;
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.05rem;
+        width: 0.4rem;
+        height: 1px;
+        background: $red;
+      }
+    }
+  }
+}
+
+// Split column and aside ------------------------------------------------
+.split {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  @include mq(lg) { grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.6fr); align-items: start; }
+
+  &__text {
+    p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: $ink-2;
+      max-width: 40rem;
+
+      + p { margin-top: 1rem; }
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      font-variation-settings: "wght" 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section__title { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
+  }
+
+  &__aside {
+    border-top: 1px solid $ink;
+    padding-top: 0.9rem;
+
+    &--box {
+      border: 1px solid $line;
+      border-top: 1px solid $ink;
+      background: $white;
+      padding: 1.35rem;
+    }
+
+    .link { display: inline-block; margin-top: 1rem; }
+  }
+
+  &__label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.16em);
+    color: $muted;
+    margin-bottom: 0.9rem;
+  }
+
+  &__people {
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.6rem;
+      border-bottom: 1px solid $line;
+      font-size: 0.85rem;
+    }
+
+    span { color: $muted; }
+    strong { font-weight: 600; font-variation-settings: "wght" 600; text-align: right; }
+  }
+}
+
+.statline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid $ink;
+  @include mq(sm) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @include mq(lg) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  > div {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid $line;
+    @include mq(lg) { border-bottom: 0; }
+  }
+
+  dt {
+    font-size: 0.6rem;
+    @include uppercase(0.14em);
+    color: $muted;
+  }
+
+  dd {
+    margin-top: 0.2rem;
+    @include display(74, 700);
+    font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+    letter-spacing: -0.02em;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    border: 1px solid $line;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.76rem;
+    color: $ink-2;
+
+    span { font-size: 0.64rem; color: $muted-light; }
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  border: 1px solid $line;
+  padding: 0.42rem 0.7rem;
+  font-size: 0.76rem;
+  color: $ink-2;
+  background: $white;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+  span { font-size: 0.64rem; color: $muted-light; }
+
+  &:hover { border-color: $ink; }
+
+  &.is-on {
+    background: $ink;
+    border-color: $ink;
+    color: $paper;
+
+    span { color: rgba(247, 244, 236, 0.55); }
+  }
+}
+
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  background: $white;
+  border: 1px solid $line;
+  border-left: 3px solid $red;
+  padding: 1.25rem 1.4rem;
+
+  &__title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  &__text {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: $muted;
+    max-width: 34rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+}
+// Assembly directory ----------------------------------------------------
+.dir {
+  border-top: 1px solid $ink;
+  padding-top: 1.1rem;
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 18rem;
+    max-width: 26rem;
+    border-bottom: 1px solid $ink;
+    padding-bottom: 0.5rem;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: none;
+      padding: 0.15rem 0;
+      font-size: 0.95rem;
+      color: $ink;
+
+      &::placeholder { color: $muted-light; }
+      &:focus { outline: none; }
+      &::-webkit-search-cancel-button { -webkit-appearance: none; }
+    }
+  }
+
+  &__icon {
+    position: relative;
+    width: 0.62rem;
+    height: 0.62rem;
+    border: 1.4px solid $ink;
+    border-radius: 50%;
+    flex: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: -0.24rem;
+      bottom: -0.16rem;
+      width: 0.34rem;
+      height: 1.4px;
+      background: $ink;
+      transform: rotate(45deg);
+    }
+  }
+
+  &__count {
+    font-size: 0.65rem;
+    @include uppercase(0.14em);
+    color: $muted;
+    white-space: nowrap;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-block: 1.1rem 1.5rem;
+  }
+
+  &__empty {
+    padding-block: 2.5rem;
+    font-size: 0.95rem;
+    color: $muted;
+  }
+}
+
+// Newsroom --------------------------------------------------------------
+.feature {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid $ink;
+  padding-top: 1.25rem;
+  @include mq(lg) { grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.6fr); align-items: start; }
+
+  &__title {
+    margin-top: 0.5rem;
+    @include display(72, 700);
+    font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+    line-height: 1.01;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+
+    a { transition: color 0.2s ease; &:hover { color: $red; } }
+  }
+
+  &__lede {
+    margin-top: 0.9rem;
+    max-width: 36rem;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: $ink-2;
+  }
+
+  &__body .btn { margin-top: 1.25rem; }
+
+  &__figure {
+    background: $sand;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid;
+    justify-items: start;
+
+    img { width: 6.5rem; height: auto; }
+
+    figcaption {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: $muted;
+      max-width: 20rem;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.posts {
+  display: grid;
+  gap: 1.6rem;
+  @include mq(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  @include mq(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  &__empty {
+    margin-top: 2rem;
+    font-family: $font-serif;
+    font-size: 1.15rem;
+    color: $muted;
+  }
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $ink;
+  padding-top: 0.9rem;
+
+  &[hidden] { display: none !important; }
+
+  &__kind {
+    font-size: 0.6rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.16em);
+    color: $red;
+  }
+
+  &__title {
+    margin-top: 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    font-weight: 600;
+    font-variation-settings: "wdth" 96, "wght" 600;
+
+    a { transition: color 0.2s ease; &:hover { color: $red; } }
+  }
+
+  &__lede {
+    margin-top: 0.5rem;
+    font-size: 0.86rem;
+    line-height: 1.58;
+    color: $muted;
+  }
+
+  &__meta {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    font-size: 0.64rem;
+    @include uppercase(0.1em);
+    color: $muted-light;
+  }
+}
+
+.list {
+  border-top: 1px solid $ink;
+
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid $line;
+    font-size: 0.9rem;
+    @include mq(sm) { grid-template-columns: 5.5rem minmax(0, 1fr) auto; }
+  }
+
+  &__kind {
+    font-size: 0.58rem;
+    font-weight: 600;
+    @include uppercase(0.13em);
+    color: $red;
+  }
+
+  a {
+    font-weight: 500;
+    font-variation-settings: "wght" 500;
+    line-height: 1.4;
+    &:hover { color: $blue-2; }
+  }
+
+  time {
+    font-size: 0.64rem;
+    @include uppercase(0.08em);
+    color: $muted-light;
+    white-space: nowrap;
+    @include mq-max(sm) { display: none; }
+  }
+}
+
+// Article ---------------------------------------------------------------
+.article {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  @include mq(lg) { grid-template-columns: minmax(0, 42rem) minmax(13rem, 1fr); align-items: start; }
+
+  &__body { min-width: 0; }
+
+  &__foot {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1rem;
+    border-top: 1px solid $ink;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__stamp {
+    font-size: 0.64rem;
+    @include uppercase(0.1em);
+    color: $muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    .btn { padding-block: 0.5rem; font-size: 0.62rem; }
+  }
+
+  &__aside {
+    border-top: 1px solid $ink;
+    padding-top: 1rem;
+    @include mq(lg) { position: sticky; top: 7rem; }
+  }
+}
+
+.prose {
+  p {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: $ink-2;
+    max-width: 40rem;
+
+    + p { margin-top: 1.15rem; }
+  }
+
+  &__lede {
+    font-family: $font-serif;
+    font-size: 1.22rem !important;
+    line-height: 1.48 !important;
+    color: $ink !important;
+  }
+
+  a {
+    color: $blue-2;
+    border-bottom: 1px solid rgba(10, 134, 172, 0.35);
+    &:hover { border-color: $red; color: $red; }
+  }
+
+  strong { font-weight: 600; font-variation-settings: "wght" 600; }
+
+  h2 {
+    margin-block: 2rem 0.65rem;
+    @include display(68, 700);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    margin-block: 1.5rem 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  ul {
+    margin-block: 1rem;
+    max-width: 40rem;
+
+    li {
+      position: relative;
+      padding-left: 1.2rem;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: $ink-2;
+
+      + li { margin-top: 0.4rem; }
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7rem;
+        width: 0.4rem;
+        height: 1px;
+        background: $red;
+      }
+    }
+  }
+
+  .quote {
+    margin-block: 1.75rem;
+    p { color: $ink; max-width: 34rem; }
+    footer {
+      margin-top: 0.65rem;
+      font-size: 0.66rem;
+      @include uppercase(0.12em);
+      color: $muted;
+      border: 0;
+      padding: 0;
+    }
+  }
+}
+
+.aside {
+  &__label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.16em);
+    color: $muted;
+
+    + * { margin-top: 0.6rem; }
+    .aside__label + & { margin-top: 2rem; }
+  }
+
+  &__list {
+    margin-bottom: 2rem;
+
+    li {
+      display: grid;
+      gap: 0.15rem;
+      padding-block: 0.6rem;
+      border-bottom: 1px solid $line;
+      font-size: 0.85rem;
+
+      span {
+        font-size: 0.56rem;
+        @include uppercase(0.14em);
+        color: $red;
+      }
+
+      a {
+        font-weight: 500;
+        font-variation-settings: "wght" 500;
+        line-height: 1.35;
+        &:hover { color: $blue-2; }
+      }
+    }
+  }
+
+  &__note {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: $muted;
+
+    a { color: $blue-2; text-decoration: underline; text-underline-offset: 2px; }
+  }
+}
+
+// Events ----------------------------------------------------------------
+.calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  background: $white;
+  border: 1px solid $line;
+  padding: 1rem 1.2rem;
+
+  &__text {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: $ink-2;
+    max-width: 46rem;
+  }
+}
+
+.monthgroup {
+  border-top: 1px solid $ink;
+  padding-top: 0.9rem;
+
+  & + & { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  &__name {
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.16em);
+    color: $muted;
+    margin-bottom: 0.4rem;
+  }
+}
+
+.events {
+  display: grid;
+
+  &--past .event__date { background: $sand; }
+  &--past .event__go { color: $muted; }
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  gap: 0.35rem 1.1rem;
+  align-items: start;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid $line;
+
+  &__date {
+    display: grid;
+    justify-items: center;
+    padding: 0.35rem 0 0.4rem;
+    background: $white;
+    border: 1px solid $line;
+  }
+
+  &__day {
+    @include display(70, 700);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  &__month {
+    margin-top: 0.2rem;
+    font-size: 0.58rem;
+    font-weight: 600;
+    @include uppercase(0.12em);
+    color: $red;
+  }
+
+  &__kind {
+    font-size: 0.58rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $blue-2;
+  }
+
+  &__title {
+    margin-top: 0.15rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    line-height: 1.3;
+
+    a:hover { color: $red; }
+  }
+
+  &__meta {
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  &__go {
+    align-self: center;
+    font-size: 0.62rem;
+    font-weight: 600;
+    @include uppercase(0.12em);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.1rem;
+    white-space: nowrap;
+    color: $ink;
+
+    &:hover { color: $red; }
+  }
+}
+// Manifesto -------------------------------------------------------------
+.program {
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.5rem);
+  @include mq(lg) { grid-template-columns: 13.5rem minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+
+  &__nav {
+    @include mq(lg) { position: sticky; top: 6.5rem; }
+  }
+
+  &__label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.18em);
+    color: $muted;
+    border-bottom: 1px solid $ink;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  &__print { margin-top: 1rem; width: 100%; justify-content: center; }
+}
+
+.toc {
+  li { border-bottom: 1px solid $line; }
+
+  a {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.32;
+    color: $ink-2;
+    transition: color 0.18s ease;
+
+    &:hover { color: $red; }
+  }
+
+  &__n {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: $red;
+    padding-top: 0.1rem;
+  }
+}
+
+.chapter {
+  border-top: 1px solid $ink;
+  padding-top: 1.1rem;
+  scroll-margin-top: 6.5rem;
+
+  & + & { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+  &__n {
+    font-size: 0.62rem;
+    font-weight: 600;
+    @include uppercase(0.16em);
+    color: $red;
+  }
+
+  &__title {
+    margin-top: 0.45rem;
+    @include display(72, 700);
+    font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  &__lead {
+    margin-top: 0.8rem;
+    font-family: $font-serif;
+    font-size: clamp(1.05rem, 1.2vw + 0.9rem, 1.2rem);
+    line-height: 1.5;
+    color: $ink-2;
+    max-width: 40rem;
+  }
+
+  &__grid {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.75rem;
+    @include mq(md) { grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 3vw, 2.75rem); }
+  }
+
+  &__label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $muted;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $line;
+    margin-bottom: 0.35rem;
+  }
+
+  &__col--next &__label {
+    color: $blue-2;
+    border-bottom-color: rgba(10, 134, 172, 0.4);
+  }
+
+  &__list li {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $ink-2;
+    border-bottom: 1px solid $line-light;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.1rem;
+      width: 0.35rem;
+      height: 1px;
+      background: $red;
+    }
+  }
+}
+
+// Bureau finder ---------------------------------------------------------
+.finder {
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 1.5rem;
+    border-top: 1px solid $ink;
+    padding-top: 1.1rem;
+  }
+
+  &__label {
+    display: block;
+    width: 100%;
+    font-size: 0.62rem;
+    font-weight: 600;
+    @include uppercase(0.16em);
+    color: $muted;
+    margin-bottom: 0.4rem;
+  }
+
+  &__select {
+    flex: 1 1 18rem;
+    max-width: 26rem;
+    padding: 0.65rem 2rem 0.65rem 0.8rem;
+    background-color: $white;
+    border: 1px solid $line;
+    border-radius: 0;
+    font-size: 0.9rem;
+    color: $ink;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, $ink 50%),
+      linear-gradient(135deg, $ink 50%, transparent 50%);
+    background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+
+    &:focus { outline: none; border-color: $blue; box-shadow: 0 0 0 3px rgba(10, 134, 172, 0.16); }
+  }
+
+  &__count {
+    margin-left: auto;
+    font-size: 0.64rem;
+    @include uppercase(0.12em);
+    color: $muted;
+  }
+
+  &__empty {
+    padding-block: 2rem;
+    font-size: 0.95rem;
+    color: $muted;
+  }
+}
+
+.bureaus {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 1px;
+  background: $line;
+  border-block: 1px solid $line;
+  @include mq(md) { grid-template-columns: 1fr 1fr; }
+  @include mq(lg) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.bureau {
+  display: flex;
+  flex-direction: column;
+  background: $paper;
+  padding: 1.1rem 1.2rem;
+
+  &[hidden] { display: none !important; }
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__name {
+    font-size: 0.98rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    line-height: 1.3;
+  }
+
+  &__region {
+    font-size: 0.55rem;
+    font-weight: 600;
+    @include uppercase(0.12em);
+    color: $red;
+    white-space: nowrap;
+  }
+
+  &__address {
+    margin-top: 0.35rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: $ink-2;
+  }
+
+  &__hours {
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    @include uppercase(0.05em);
+    color: $muted;
+  }
+
+  &__actions {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+  }
+
+  &__action {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    font: inherit;
+    font-size: 0.74rem;
+    color: $blue-2;
+    cursor: pointer;
+
+    &:hover { color: $red; }
+  }
+}
+
+// Forms on inner pages --------------------------------------------------
+.form__row {
+  display: grid;
+  gap: 0 1rem;
+  @include mq(sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.field__label {
+  display: block;
+  font-size: 0.68rem;
+  @include uppercase(0.12em);
+  color: $muted;
+  margin-bottom: 0.35rem;
+}
+
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: $ink;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: $blue;
+    box-shadow: 0 0 0 3px rgba(10, 134, 172, 0.16);
+  }
+}
+
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea { border-color: $red; }
+
+.field--trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: $ink-2;
+  cursor: pointer;
+
+  input {
+    accent-color: $red;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.12rem;
+    flex: none;
+  }
+}
+
+.form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+
+  .form__note { margin-top: 0; }
+}
+
+.form__demo {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid $line;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: $muted-light;
+}
+
+.form--inline { background: $white; border: 1px solid $line; border-top: 1px solid $ink; }
+
+.form--dark {
+  background: transparent;
+  padding: 0;
+
+  .field__label { color: rgba(247, 244, 236, 0.55); }
+
+  .field input,
+  .field select,
+  .field textarea {
+    background: rgba(247, 244, 236, 0.06);
+    border-color: rgba(247, 244, 236, 0.24);
+    color: $paper;
+  }
+
+  .field select {
+    background-image: linear-gradient(45deg, transparent 50%, $paper 50%),
+      linear-gradient(135deg, $paper 50%, transparent 50%);
+  }
+
+  .check { color: rgba(247, 244, 236, 0.75); }
+  .form__demo { border-top-color: rgba(247, 244, 236, 0.16); color: rgba(247, 244, 236, 0.4); }
+  .field__error { color: $red-light; }
+}
+
+.feedback {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  @include mq(lg) { grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); align-items: start; }
+
+  &__copy p {
+    font-size: 0.98rem;
+    line-height: 1.68;
+    color: $ink-2;
+    max-width: 38rem;
+  }
+
+  &__note {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: $muted;
+    font-style: italic;
+  }
+
+  .form {
+    background: $white;
+    border: 1px solid $line;
+    border-top: 1px solid $ink;
+  }
+}
+
+.section--ink .feedback {
+  &__copy p { color: rgba(247, 244, 236, 0.72); }
+  &__note { color: rgba(247, 244, 236, 0.45); }
+  .section__title { color: $paper; }
+}
+
+// Contact ---------------------------------------------------------------
+.contact {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  @include mq(lg) { grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 0.75fr); align-items: start; }
+
+  &__form {
+    background: $white;
+    border: 1px solid $line;
+    border-top: 1px solid $ink;
+  }
+
+  &__details {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  &__block {
+    border-top: 1px solid $ink;
+    padding-top: 0.85rem;
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: $ink-2;
+
+      + p { margin-top: 0.5rem; }
+    }
+
+    .aside__label { margin-bottom: 0.45rem; }
+  }
+
+  &__links li {
+    padding-block: 0.35rem;
+    border-bottom: 1px solid $line;
+
+    a { font-size: 0.86rem; &:hover { color: $red; } }
+  }
+}
+
+// Social hub ------------------------------------------------------------
+.channels {
+  display: grid;
+  gap: 1px;
+  background: $line;
+  border-block: 1px solid $line;
+  @include mq(md) { grid-template-columns: 1fr 1fr; }
+  @include mq(lg) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: $paper;
+  padding: 1.3rem 1.35rem;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__name {
+    font-size: 1.12rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  &__followers {
+    font-size: 0.56rem;
+    @include uppercase(0.1em);
+    color: $muted;
+    white-space: nowrap;
+  }
+
+  &__handle {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $blue-2;
+  }
+
+  &__note {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: $muted;
+  }
+
+  &__actions {
+    margin-top: auto;
+    padding-top: 1rem;
+
+    .btn { padding-block: 0.5rem; font-size: 0.6rem; }
+  }
+}
+
+// Member app ------------------------------------------------------------
+.app {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  @include mq(lg) { grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr); align-items: start; }
+
+  &__copy {
+    .section__title { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-top: 0.4rem; }
+    .form { margin-top: 1.75rem; }
+  }
+
+  &__device {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+  }
+
+  &__caption {
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: $muted-light;
+    text-align: center;
+    max-width: 19rem;
+  }
+}
+
+.phone {
+  width: min(19rem, 100%);
+  background: $ink;
+  border-radius: 2.1rem;
+  padding: 0.7rem;
+  box-shadow: 0 36px 70px -34px rgba(7, 19, 28, 0.55);
+
+  &__notch {
+    width: 4.6rem;
+    height: 0.9rem;
+    margin: -0.1rem auto 0.45rem;
+    border-radius: 0 0 0.7rem 0.7rem;
+    background: rgba(247, 244, 236, 0.12);
+  }
+
+  &__screen {
+    display: grid;
+    gap: 0.75rem;
+    background: $paper;
+    border-radius: 1.55rem;
+    padding: 1rem 0.85rem;
+  }
+
+  &__app {
+    background: $white;
+    border: 1px solid $line;
+    padding: 0.7rem 0.8rem;
+  }
+
+  &__app-label {
+    font-size: 0.54rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $muted;
+  }
+
+  &__app-title {
+    margin-top: 0.15rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  &__app-note {
+    margin-top: 0.1rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: $muted;
+  }
+}
+
+.mcard {
+  position: relative;
+  overflow: hidden;
+  background: $white;
+  border: 1px solid $line;
+  padding: 1.05rem 1rem 0.95rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, $blue 0 50%, $red 50% 100%);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.56rem;
+    font-weight: 600;
+    @include uppercase(0.16em);
+    color: $ink;
+
+    img { flex: none; }
+  }
+
+  &__chip {
+    margin-left: auto;
+    background: $ink;
+    color: $paper;
+    padding: 0.18rem 0.38rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  &__label {
+    margin-top: 1.05rem;
+    font-size: 0.52rem;
+    @include uppercase(0.14em);
+    color: $muted;
+  }
+
+  &__name {
+    margin-top: 0.1rem;
+    font-family: $font-serif;
+    font-size: 1.5rem;
+    line-height: 1.12;
+    color: $ink;
+    overflow-wrap: anywhere;
+  }
+
+  &__facts {
+    margin-top: 0.8rem;
+
+    > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.3rem;
+      border-top: 1px solid $line;
+    }
+
+    dt {
+      font-size: 0.5rem;
+      @include uppercase(0.12em);
+      color: $muted;
+    }
+
+    dd {
+      font-size: 0.76rem;
+      font-weight: 500;
+      font-variation-settings: "wght" 500;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__strip {
+    margin-top: 0.9rem;
+    height: 2.1rem;
+    background: repeating-linear-gradient(90deg, $ink 0 2px, transparent 2px 5px);
+    opacity: 0.82;
+  }
+
+  &__foot {
+    margin-top: 0.45rem;
+    font-size: 0.5rem;
+    @include uppercase(0.1em);
+    color: $muted-light;
+  }
+
+  &--amb { width: min(20rem, 100%); }
+}
+
+// Ambassador ------------------------------------------------------------
+.ambassador {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  @include mq(lg) { grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr); }
+
+  &__copy {
+    p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: $ink-2;
+      max-width: 38rem;
+
+      + p { margin-top: 1rem; }
+    }
+
+    .section__title { font-size: clamp(1.6rem, 2.8vw, 2.25rem); }
+  }
+
+  &__card {
+    display: grid;
+    justify-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: $sand;
+  }
+}
+
+.tiers {
+  display: grid;
+  gap: 1.5rem;
+  border-top: 1px solid $ink;
+  padding-top: 1.1rem;
+  @include mq(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+}
+
+.tier {
+  border-top: 1px solid $line;
+  padding-top: 0.8rem;
+
+  &__n {
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $red;
+  }
+
+  &__name {
+    margin-top: 0.3rem;
+    @include display(70, 700);
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  &__reach {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  &__facts {
+    margin-top: 0.9rem;
+
+    > div { padding-block: 0.5rem; border-top: 1px solid $line; }
+
+    dt {
+      font-size: 0.55rem;
+      @include uppercase(0.12em);
+      color: $muted;
+    }
+
+    dd {
+      margin-top: 0.2rem;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: $ink-2;
+    }
+  }
+}
+
+.rules {
+  display: grid;
+  gap: 1.5rem;
+  @include mq(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
+
+.rule {
+  border-top: 1px solid rgba(247, 244, 236, 0.3);
+  padding-top: 0.9rem;
+
+  &__n {
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $red-light;
+  }
+
+  h3 {
+    margin-top: 0.35rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    color: $paper;
+  }
+
+  p {
+    margin-top: 0.4rem;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: rgba(247, 244, 236, 0.66);
+  }
+}
+
+.ticks {
+  li {
+    position: relative;
+    padding: 0.45rem 0 0.45rem 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: $ink-2;
+    border-bottom: 1px solid $line-light;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.95rem;
+      width: 0.4rem;
+      height: 1px;
+      background: $red;
+    }
+  }
+
+  &--lg li { padding-block: 0.6rem; font-size: 0.95rem; }
+
+  .section--ink & li { color: rgba(247, 244, 236, 0.74); border-bottom-color: rgba(247, 244, 236, 0.12); }
+}
+
+.steps--wide {
+  gap: 1.5rem;
+  @include mq(md) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  li {
+    display: block;
+    border-top: 1px solid $ink;
+    padding-top: 0.85rem;
+    color: $ink-2;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .step__n {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $red;
+    margin-bottom: 0.35rem;
+  }
+
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    margin-bottom: 0.3rem;
+  }
+}
+
+// 404 -------------------------------------------------------------------
+.notfound {
+  padding-block: clamp(4rem, 10vw, 8rem);
+
+  &__inner {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+
+  &__code {
+    @include display(80, 800);
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: $red;
+  }
+
+  &__title {
+    @include display(72, 700);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    max-width: 36rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: $muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  &__hint {
+    font-size: 0.8rem;
+    color: $muted-light;
+
+    kbd {
+      font-family: inherit;
+      font-size: 0.75rem;
+      border: 1px solid $line;
+      background: $white;
+      padding: 0.05rem 0.35rem;
+    }
+  }
+}
+
+// Print -----------------------------------------------------------------
+@media print {
+  .utility,
+  .masthead,
+  .footer,
+  .skip,
+  .ask,
+  .ask-open,
+  .search,
+  .crumb,
+  .program__nav,
+  .article__aside,
+  .article__actions,
+  .calendar-bar,
+  .download,
+  .cta-band,
+  .ask__form { display: none !important; }
+
+  html, body { background: #fff !important; color: #000 !important; }
+
+  .pagehead {
+    padding-block: 0 1rem !important;
+    border-bottom: 1px solid #000;
+    background: #fff;
+  }
+
+  .pagehead__lede { color: #222 !important; font-size: 1rem !important; }
+
+  .section,
+  .section--tight,
+  .section--flush {
+    padding-block: 1.1rem !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .section--ink .story__copy p,
+  .section--ink .story__text,
+  .section--ink .section__title,
+  .rule p,
+  .rule h3 { color: #000 !important; }
+
+  .program { display: block; }
+  .chapter { break-inside: avoid; page-break-inside: avoid; margin-top: 1.75rem !important; }
+  .chapter__grid { gap: 1.5rem; }
+  .chapter__lead { color: #222 !important; }
+  .chapter__list li { color: #222 !important; }
+
+  .statline { break-inside: avoid; }
+  .event, .post, .person { break-inside: avoid; }
+
+  a { text-decoration: none; color: #000 !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.7em; color: #555; }
+  a[href^="tel"]::after, a[href^="mailto"]::after { content: ""; }
+}
+
+// Small screens ---------------------------------------------------------
+@include mq-max(sm) {
+  .pagehead__meta { max-width: none; }
+  .event { grid-template-columns: 3rem minmax(0, 1fr); }
+  .event__go { grid-column: 2; justify-self: start; }
+  .bureau { padding: 1rem; }
+  .tier { border-top-color: $line; }
+  .list li { grid-template-columns: 3.7rem minmax(0, 1fr); }
+  .list time { display: none; }
+}
+
+// Coalition -------------------------------------------------------------
+.allies {
+  display: grid;
+  gap: 1.25rem;
+  border-top: 1px solid $ink;
+  padding-top: 1.1rem;
+  @include mq(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
+
+.ally {
+  border-top: 1px solid $line;
+  padding-top: 0.8rem;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__n {
+    font-size: 0.6rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $red;
+  }
+
+  &__seats {
+    font-size: 0.58rem;
+    font-weight: 600;
+    @include uppercase(0.1em);
+    color: $blue-2;
+  }
+
+  &__name {
+    margin-top: 0.35rem;
+    @include display(70, 700);
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+
+  &__region {
+    margin-top: 0.15rem;
+    font-size: 0.66rem;
+    @include uppercase(0.08em);
+    color: $muted;
+  }
+
+  &__note {
+    margin-top: 0.55rem;
+    font-size: 0.86rem;
+    line-height: 1.58;
+    color: $ink-2;
+  }
+
+  &__since {
+    margin-top: 0.6rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid $line-light;
+    font-size: 0.68rem;
+    line-height: 1.45;
+    color: $muted-light;
+  }
+}
+
+.bloc {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+
+  &__bar {
+    display: flex;
+    height: 3.1rem;
+    border: 1px solid $ink;
+    overflow: hidden;
+  }
+
+  &__bar > span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    border-right: 1px solid rgba(247, 244, 236, 0.4);
+
+    b {
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variation-settings: "wght" 700;
+      color: $paper;
+    }
+  }
+
+  &__own { background: $red; }
+  &__ally { background: $blue; }
+  &__bar > span:nth-child(3) { background: $blue-light; }
+  &__bar > span:nth-child(4) { background: $blue-2; }
+
+  &__rest {
+    background: $sand;
+    border-right: 0;
+
+    b { color: $ink; }
+    i { color: $ink; }
+  }
+
+  &__bar i {
+    display: none;
+  }
+
+  &__facts {
+    margin-top: 1.2rem;
+    display: grid;
+    gap: 0.4rem 1.5rem;
+    @include mq(sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.55rem;
+      border-bottom: 1px solid $line;
+    }
+
+    dt { font-size: 0.62rem; @include uppercase(0.12em); color: $muted; }
+    dd { font-size: 0.78rem; text-align: right; font-weight: 500; font-variation-settings: "wght" 500; }
+  }
+
+  .section__note { margin-top: 1rem; }
+}

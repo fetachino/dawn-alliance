@@ -1,0 +1,131 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dawn Alliance//Solanga//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dawn Alliance
+X-WR-TIMEZONE:Africa/Banjul
+BEGIN:VEVENT
+UID:third-congress@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20261212T090000
+DURATION:PT2H
+SUMMARY:Third ordinary congress
+LOCATION:Congress Hall\, Kélimane\, Kélimane
+CATEGORIES:Congress
+URL:https://fetachino.github.io/dawn-alliance/events/third-congress/
+DESCRIPTION:Delegates from all 214 branches meet to receive the secretary-g
+ eneral's report\, approve the accounts\, and adopt the 2027–2031 program
+ me. Registration from 08:00. Each branch sends two delegates\, one of whom
+  must be a woman. The morning session is open to accredited press\; the af
+ ternoon session on the programme is streamed.
+END:VEVENT
+BEGIN:VEVENT
+UID:bas-solanga-assembly@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20261219T100000
+DURATION:PT2H
+SUMMARY:Regional assembly\, Bas-Solanga
+LOCATION:Bakoy community centre\, Bas-Solanga
+CATEGORIES:Meeting
+URL:https://fetachino.github.io/dawn-alliance/events/bas-solanga-assembly/
+DESCRIPTION:The regional assembly reviews the year in Bas-Solanga: 98 proje
+ cts\, 296 kilometres of road\, 116 villages on piped water. Open to member
+ s and to the press. The coastal road phase two will be discussed\, includi
+ ng the delay.
+END:VEVENT
+BEGIN:VEVENT
+UID:manifesto-launch@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20270109T170000
+DURATION:PT2H
+SUMMARY:Launch of the 2027–2031 programme
+LOCATION:Riverside square\, Kélimane\, Kélimane
+CATEGORIES:Launch
+URL:https://fetachino.github.io/dawn-alliance/events/manifesto-launch/
+DESCRIPTION:The party publishes the full programme for the next term: nine 
+ chapters\, each with what was achieved and what comes next. The leader spe
+ aks at 17:00. The document is published online at the same hour\, in full\
+ , with no embargo.
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-conference@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20270123T093000
+DURATION:PT2H
+SUMMARY:Women's wing conference
+LOCATION:Ndamba town hall\, Ndamba
+CATEGORIES:Conference
+URL:https://fetachino.github.io/dawn-alliance/events/womens-conference/
+DESCRIPTION:Two hundred delegates from the seven regions meet to set the wi
+ ng's programme for the election and to elect its national committee. Works
+ hops on the clinic network\, the girls' bursary\, and the maternity waitin
+ g homes in the Îles.
+END:VEVENT
+BEGIN:VEVENT
+UID:fouta-rally@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20270130T160000
+DURATION:PT2H
+SUMMARY:Fouta regional rally
+LOCATION:Saré market ground\, Fouta
+CATEGORIES:Rally
+URL:https://fetachino.github.io/dawn-alliance/events/fouta-rally/
+DESCRIPTION:The first rally in Fouta since the water dispute was referred t
+ o mediation. The regional chair opens\; the leader speaks. The party will 
+ not use the rally to discuss the Saré pipeline\, which remains before the
+  joint meeting.
+END:VEVENT
+BEGIN:VEVENT
+UID:iles-meeting@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20270206T110000
+DURATION:PT2H
+SUMMARY:Îles de la Solanga meeting
+LOCATION:Karone ferry terminal hall\, Îles de la Solanga
+CATEGORIES:Meeting
+URL:https://fetachino.github.io/dawn-alliance/events/iles-meeting/
+DESCRIPTION:The last regional meeting before the election. Transport to the
+  islands is by the 07:30 ferry\; delegates from Bassoul and Emane travel t
+ he night before. The four remaining clinics and the barge schedule are on 
+ the agenda.
+END:VEVENT
+BEGIN:VEVENT
+UID:moriba-rally@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20261114T160000
+DURATION:PT2H
+SUMMARY:Moriba regional rally
+LOCATION:Kora football ground\, Moriba
+CATEGORIES:Rally
+URL:https://fetachino.github.io/dawn-alliance/events/moriba-rally/
+DESCRIPTION:More than 4\,000 people attended\, according to the regional po
+ lice estimate. The leader opened the new Badiara branch the same morning.
+END:VEVENT
+BEGIN:VEVENT
+UID:youth-forum@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20261107T100000
+DURATION:PT2H
+SUMMARY:National youth forum
+LOCATION:Kélimane Polytechnic\, Kélimane
+CATEGORIES:Forum
+URL:https://fetachino.github.io/dawn-alliance/events/youth-forum/
+DESCRIPTION:Six hundred students and young workers met the youth organiser 
+ and the minister for employment. The forum adopted a resolution on the app
+ renticeship levy\, which the party has taken into the programme.
+END:VEVENT
+BEGIN:VEVENT
+UID:haut-solanga-water@dawnalliance.sl
+DTSTAMP:20261120T120000Z
+DTSTART;TZID=Africa/Banjul:20261024T113000
+DURATION:PT2H
+SUMMARY:Commissioning: Kédou water scheme
+LOCATION:Kédou\, Haut-Solanga\, Haut-Solanga
+CATEGORIES:Commissioning
+URL:https://fetachino.github.io/dawn-alliance/events/haut-solanga-water/
+DESCRIPTION:The Kédou scheme connects 14 villages and 9\,800 people\, the 
+ last of the Haut-Solanga water contracts. The regional chair and the minis
+ ter for water opened the standpipe together.
+END:VEVENT
+END:VCALENDAR
