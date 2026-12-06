@@ -1,0 +1,13 @@
+{
+  "name": "dawn-alliance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Dawn Alliance — a fictional political party in the Republic of Solanga.",
+  "scripts": {
+    "build": "sass --style=compressed --no-source-map scss/main.scss css/main.css",
+    "watch": "sass --watch --style=expanded scss/main.scss css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

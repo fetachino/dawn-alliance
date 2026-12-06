@@ -1,0 +1,124 @@
+@use "../abstracts/core" as *;
+
+// Base typography.
+
+html {
+  font-size: 100%;
+  --gutter: clamp(1.25rem, 4.4vw, 3.25rem);
+}
+
+body {
+  background: $paper;
+  color: $ink;
+  font-family: $font-body;
+  font-variation-settings: "wdth" 100, "wght" 400;
+  font-size: clamp(1rem, 0.55vw + 0.9rem, 1.075rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+p { text-wrap: pretty; }
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.shell {
+  width: min(100% - 2 * var(--gutter), 78rem);
+  margin-inline: auto;
+}
+
+.display {
+  @include display(84, 800);
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4rem);
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600;
+  @include uppercase(0.18em);
+  color: $muted;
+
+  &__mark {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: $red;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  &--light { color: rgba(247, 244, 236, 0.62); }
+}
+
+.section {
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+  position: relative;
+}
+
+.section__head {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+
+  &--light { color: $paper; }
+
+  &--row {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.section__note {
+  max-width: 34rem;
+  color: $muted;
+
+  .section__head--light & { color: rgba(247, 244, 236, 0.66); }
+}
+
+.source {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: $muted;
+  max-width: 52rem;
+
+  &--light { color: rgba(247, 244, 236, 0.5); }
+}
+
+.link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $ink;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover { color: $red; }
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: $ink;
+  color: $paper;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  transition: top 0.2s ease;
+
+  &:focus { top: 1rem; }
+}
