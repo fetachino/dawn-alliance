@@ -8,7 +8,7 @@
 //
 //   node tools/build.mjs
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { EVENTS, CHANNELS, MOTTO } from "./data.mjs";
 import { qrSvg } from "./qr.mjs";
 import { dirname, join } from "node:path";
@@ -26,7 +26,10 @@ export const NAV = [
       { href: "about/", label: "Our story", note: "Founded in 2016 by fourteen organisations" },
       { href: "leadership/", label: "Leadership", note: "The president and the secretariat" },
       { href: "assembly/", label: "The Assembly", note: "Sixty-one members, by constituency" },
+      { href: "assembly/bills/", label: "Bills", note: "Eight laws, and where each stands" },
       { href: "wings/", label: "The wings", note: "Women, youth and students" },
+      { href: "transparency/", label: "Accounts", note: "Every sana in, every sana out" },
+      { href: "magazine/", label: "Dawn magazine", note: "The quarterly, since 2017" },
     ],
   },
   { key: "record", label: "The record", href: "#record" },
@@ -39,6 +42,8 @@ export const NAV = [
     items: [
       { href: "#join", label: "Join the Alliance", note: "Membership from 2,000 sana a year" },
       { href: "engage/", label: "Find a bureau", note: "Nineteen offices, seven regions" },
+      { href: "directory/", label: "Find your branch", note: "Every branch and when it meets" },
+      { href: "branches/handbook/", label: "Branch handbook", note: "How a branch runs itself" },
       { href: "ambassador/", label: "Digital ambassador", note: "Carry the record online" },
       { href: "app/", label: "Member app", note: "Your card, your branch, your record" },
     ],
@@ -125,6 +130,8 @@ function head(page, base) {
     '  <link rel="preload" href="' + base + 'assets/fonts/instrument-serif-1.woff2" as="font" type="font/woff2" crossorigin>',
     '  <link rel="stylesheet" href="' + base + 'css/main.css">',
     '  <script src="' + base + 'js/main.js" defer></script>',
+    // Pages that need their own behaviour ask for it, in order, after the site's.
+    ...(page.scripts || []).map((s) => '  <script src="' + base + "js/" + s + '" defer></script>'),
     "</head>",
   ].join("\n");
 }
@@ -197,6 +204,9 @@ function footer(base) {
       '<li><a href="' + base + 'leadership/">Leadership</a></li>' +
       '<li><a href="' + base + 'assembly/">The Assembly</a></li>' +
       '<li><a href="' + base + 'wings/">The wings</a></li>' +
+      '<li><a href="' + base + 'assembly/bills/">Bills</a></li>' +
+      '<li><a href="' + base + 'transparency/">Accounts</a></li>' +
+      '<li><a href="' + base + 'magazine/">Dawn magazine</a></li>' +
       "</ul></div>",
     "        <div><h4>The record</h4><ul>" +
       '<li><a href="' + base + '#record">In numbers</a></li>' +
@@ -209,11 +219,14 @@ function footer(base) {
       '<li><a href="' + base + 'engage/">Find a bureau</a></li>' +
       '<li><a href="' + base + 'events/">Events</a></li>' +
       '<li><a href="' + base + 'ambassador/">Ambassador</a></li>' +
+      '<li><a href="' + base + 'directory/">Find your branch</a></li>' +
+      '<li><a href="' + base + 'branches/handbook/">Branch handbook</a></li>' +
       "</ul></div>",
     "        <div><h4>Press</h4><ul>" +
       '<li><a href="' + base + 'news/">Newsroom</a></li>' +
-      '<li><a href="' + base + 'news/#statements">Statements</a></li>' +
+      '<li><a href="' + base + 'press/statements/">Statements</a></li>' +
       '<li><a href="' + base + 'contact/">Contact</a></li>' +
+      '<li><a href="' + base + 'accessibility/">Accessibility</a></li>' +
       '<li><a href="mailto:press@dawnalliance.sl">press@dawnalliance.sl</a></li>' +
       "</ul></div>",
     "      </nav>",
@@ -338,7 +351,7 @@ async function searchIndex(pages) {
   const kindOf = (out) => {
     if (!out.includes("/")) return "Home";
     const head = out.split("/")[0];
-    return { news: "News", events: "Event", about: "The party", leadership: "The party", assembly: "The party", wings: "The party", manifesto: "Manifesto", engage: "Take part", ambassador: "Take part", app: "Take part", contact: "Contact", social: "Social", "404.html": "Not found" }[head] || "Page";
+    return { news: "News", press: "Press", events: "Event", about: "The party", leadership: "The party", assembly: "The party", wings: "The party", manifesto: "Manifesto", magazine: "The party", transparency: "The party", engage: "Take part", ambassador: "Take part", app: "Take part", directory: "Take part", branches: "Take part", contact: "Contact", social: "Social", accessibility: "Contact", "404.html": "Not found" }[head] || "Page";
   };
   for (const page of pages) {
     const path = page.out.replace(/index\.html$/, "");
@@ -357,7 +370,7 @@ async function searchIndex(pages) {
 }
 
 async function main() {
-  const mods = ["home", "about", "leadership", "assembly", "wings", "manifesto", "news", "article", "events", "event", "engage", "contact", "social", "app", "ambassador", "notfound"];
+  const mods = ["home", "about", "leadership", "assembly", "wings", "manifesto", "news", "article", "events", "event", "engage", "contact", "social", "app", "ambassador", "publications", "bills", "transparency", "directory", "accessibility", "handbook", "magazine", "notfound"];
   const pages = [];
   for (const name of mods) {
     try {
@@ -371,6 +384,11 @@ async function main() {
   for (const page of pages) written.push(await writePage(page));
   await writeFile(join(ROOT, "sitemap.xml"), sitemap(pages), "utf8");
   await writeFile(join(ROOT, "search.json"), JSON.stringify(await searchIndex(pages)), "utf8");
+  // The service worker ships inside the app folder. GitHub Pages serves this site
+  // from a subfolder, and a worker may only control the paths beneath its own
+  // file, so the copy at the root would be refused for scope.
+  await mkdir(join(ROOT, "app"), { recursive: true });
+  await copyFile(join(ROOT, "sw.js"), join(ROOT, "app", "sw.js"));
   await mkdir(join(ROOT, "events"), { recursive: true });
   await writeFile(join(ROOT, "events", "dawn-alliance.ics"), calendar(), "utf8");
   console.log("built " + written.length + " pages, search.json and events/dawn-alliance.ics");

@@ -70,8 +70,8 @@ export const sectionHead = ({ label, title, lede, light = false, row = false }) 
     .filter(Boolean)
     .join("\n");
 
-export const quote = (text, by) =>
-  '<blockquote class="quote"><p>“' + text + '”</p>' + (by ? "<footer>" + by + "</footer>" : "") + "</blockquote>";
+export const quote = (text, by, { light = false } = {}) =>
+  '<blockquote class="quote' + (light ? " quote--light" : "") + '"><p>“' + text + '”</p>' + (by ? "<footer>" + by + "</footer>" : "") + "</blockquote>";
 
 // The party itself, in one card: the emblem, the name and the motto.
 const Q = String.fromCharCode(8220); // opening double quote

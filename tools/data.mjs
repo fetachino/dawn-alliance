@@ -762,3 +762,108 @@ export const ANSWERS = [
     label: "Open the ledger",
   },
 ];
+// What a parliamentary party publishes that a campaign page usually does not:
+// the bills it has pushed, where each one stands, and how its members voted.
+export const BILLS = [
+  {
+    ref: "2022/07",
+    title: "Water Authority Bill",
+    stage: "Assented",
+    house: "Assented 11 June 2022",
+    lead: "Ministry of Water",
+    vote: "58 to 19",
+    note: "Created the authority that now runs 1,340 water points. Amendments in committee, carried 12 to 5.",
+  },
+  {
+    ref: "2022/14",
+    title: "Public Procurement (Amendment) Act",
+    stage: "Assented",
+    house: "Assented 2 November 2022",
+    lead: "Ministry of Finance",
+    vote: "71 to 6",
+    note: "Every award above 2 million sana published within fifteen days. The coalition also voted for it.",
+  },
+  {
+    ref: "2023/03",
+    title: "Twenty-Year Road Programme",
+    stage: "Assented",
+    house: "Assented 19 April 2023",
+    lead: "Ministry of Works",
+    vote: "63 to 14",
+    note: "Earmarked the maintenance budget before new construction, the change contractors disliked most.",
+  },
+  {
+    ref: "2023/11",
+    title: "Clinic Network Bill",
+    stage: "Assented",
+    house: "Assented 7 December 2023",
+    lead: "Ministry of Health",
+    vote: "60 to 11",
+    note: "Made the staffing standard statutory: one midwife per thousand attended births.",
+  },
+  {
+    ref: "2024/02",
+    title: "Small Enterprise Credit Bill",
+    stage: "Assented",
+    house: "Assented 28 March 2024",
+    lead: "Ministry of Finance",
+    vote: "57 to 21",
+    note: "Capitalised the loan fund that has since reached 9,400 enterprises.",
+  },
+  {
+    ref: "2025/06",
+    title: "School Meals Appropriation",
+    stage: "In committee",
+    house: "Second reading 14 October 2025",
+    lead: "Ministry of Education",
+    vote: "62 to 17 at second reading",
+    note: "Extends the meals programme from 612 to 1,900 schools. The costed annex waits on the finance committee.",
+  },
+  {
+    ref: "2026/04",
+    title: "Land Registry (Digitisation) Bill",
+    stage: "In committee",
+    house: "Second reading 22 September 2026",
+    lead: "Ministry of Justice",
+    vote: "59 to 22 at second reading",
+    note: "Turns the paper register into a public map. The Rural Accord wants the fees capped in the text, not by regulation.",
+  },
+  {
+    ref: "2026/09",
+    title: "Electoral Commission Funding Bill",
+    stage: "Second reading",
+    house: "Second reading 3 November 2026",
+    lead: "Ministry of Interior",
+    vote: "77 to 5",
+    note: "Guarantees the commission's budget four years ahead of each election, whatever party is in government.",
+  },
+];
+
+// Money in and money out, for the year to 31 December 2025, in thousands of
+// sana. The register entry is what the law requires to be published by name.
+export const ACCOUNTS = {
+  year: 2025,
+  income: [
+    ["State grant", 96000, "Paid quarterly to parties above one per cent of the vote; 42 per cent of income."],
+    ["Members' subscriptions", 71200, "At 2,000 sana and above, less what branches retain; 31 per cent."],
+    ["Officer contributions", 24800, "Five per cent of the salaries of members in public office."],
+    ["Donations above 500,000", 18600, "Eleven donors, all on the register below."],
+    ["Sales and events", 9400, "Congress fees, the magazine, and the 2025 anniversary dinner."],
+  ],
+  spend: [
+    ["Branch network", 88400, "Rent, light and the officers who keep 214 branches open."],
+    ["Campaigns and public meetings", 42600, "Regional assemblies, rallies and the registration drive."],
+    ["Policy and research", 18900, "The policy unit, seconded economists, and the programme for 2027."],
+    ["Communications", 23100, "Print, digital, and the press office."],
+    ["Administration and audit", 12200, "Secretariat overheads and the external audit, by law independent."],
+    ["Reserve", 19800, "Held for the general election campaign."],
+  ],
+  donors: [
+    ["Solanga Textile Workers Union", 4200000, "Members' union"],
+    ["Kélimane Chamber of Commerce", 3100000, "Employers' association"],
+    ["Cooperative Union of the Fouta", 2500000, "Farmers' cooperative"],
+    ["Riverside Teachers' Association", 1400000, "Professional association"],
+    ["Bas-Solanga Fishing Cooperative", 900000, "Cooperative"],
+    ["Nine individual donors", 6000000, "Each below 1,000,000 sana, published by initials"],
+  ],
+};

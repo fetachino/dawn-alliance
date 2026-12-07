@@ -1269,6 +1269,22 @@
     color: $ink;
     text-wrap: pretty;
   }
+
+  footer {
+    margin-top: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+    @include uppercase(0.1em);
+    color: $muted;
+  }
+
+  // On the ink sections the quote has to carry its own colour: the default ink
+  // type would be a black line on a black ground.
+  &--light {
+    p { color: $paper; }
+    footer { color: rgba($paper, 0.6); }
+  }
 }
 
 .signature {

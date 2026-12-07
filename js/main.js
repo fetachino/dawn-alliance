@@ -741,7 +741,35 @@
 
   /* Membership card ---------------------------------------------------- */
   var member = document.querySelector("[data-member]");
+  var renderCard = function (data) {
+    var put = function (sel, value) {
+      var el = document.querySelector(sel);
+      if (el) el.textContent = value;
+    };
+    put("[data-mcard-name]", data.name);
+    put("[data-mcard-branch]", data.branch);
+    put("[data-mcard-number]", data.number);
+    put("[data-mcard-since]", data.since);
+    window.dispatchEvent(new CustomEvent("dawn:card", { detail: { number: data.number } }));
+  };
   if (member) {
+    var kept = null;
+    try {
+      kept = JSON.parse(localStorage.getItem("dawn.card") || "null");
+    } catch (e) {}
+    if (kept && kept.number) {
+      renderCard(kept);
+      var name0 = member.querySelector("#m-name");
+      var number0 = member.querySelector("#m-number");
+      var branch0 = member.querySelector("#m-branch");
+      var keep0 = member.querySelector("[data-card-keep]");
+      if (name0) name0.value = kept.name || "";
+      if (number0) number0.value = kept.number || "";
+      if (branch0) branch0.value = kept.branch || "";
+      if (keep0) keep0.checked = true;
+      var note0 = member.querySelector("[data-form-note]");
+      if (note0) note0.textContent = "Kept on this device from your last visit. Nothing left it.";
+    }
     var card = document.querySelector("[data-mcard]");
     member.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -770,6 +798,17 @@
       draw("[data-mcard-branch]", branch.value.trim());
       draw("[data-mcard-number]", digits);
       draw("[data-mcard-since]", since);
+      window.dispatchEvent(new CustomEvent("dawn:card", { detail: { number: digits } }));
+      var keep = member.querySelector("[data-card-keep]");
+      if (keep && keep.checked) {
+        try {
+          localStorage.setItem("dawn.card", JSON.stringify({ name: name.value.trim(), branch: branch.value.trim(), number: digits, since: since }));
+        } catch (e) {}
+      } else {
+        try {
+          localStorage.removeItem("dawn.card");
+        } catch (e) {}
+      }
       if (card) {
         card.style.transition = "none";
         card.style.transform = "scale(0.985)";

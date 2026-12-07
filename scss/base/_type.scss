@@ -96,6 +96,16 @@ h1, h2, h3, h4 {
   max-width: 52rem;
 
   &--light { color: rgba(247, 244, 236, 0.5); }
+
+  &--flush { margin-top: 0; margin-bottom: 1.75rem; max-width: 46rem; }
+
+  a {
+    color: $ink;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+
+    &:hover { color: $red; }
+  }
 }
 
 .link {

@@ -31,7 +31,7 @@ export default {
   description: "The Dawn Alliance digital ambassador programme: three levels, what they are given, what they are asked, and how to apply.",
   body: [
     pagehead({
-      trail: [{ label: "Home", href: "{{B}}" }, { label: "Take part" }, { label: "Digital ambassador" }],
+      trail: [{ label: "Home", href: "{{B}}" }, { label: "Our story", href: "{{B}}about/" }, { label: "Digital ambassador" }],
       label: "Take part",
       title: "Carry the record, not a script.",
       lede: "Four hundred and twelve volunteers run the Alliance's regional pages. They are given the figures, the audit and a press card, not a caption to copy.",

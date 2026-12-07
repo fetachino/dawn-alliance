@@ -8,7 +8,7 @@ export default {
   description: "Where the Dawn Alliance posts, what it posts there, and how corrections are handled.",
   body: [
     pagehead({
-      trail: [{ label: "Home", href: "{{B}}" }, { label: "Take part" }, { label: "Social media" }],
+      trail: [{ label: "Home", href: "{{B}}" }, { label: "Our story", href: "{{B}}about/" }, { label: "Social media" }],
       label: "Follow",
       title: "Five channels, one record.",
       lede: "The Alliance posts the same figures on every channel, at the same hour, with the audit document attached. Where a post is wrong, the correction is posted above it rather than deleted.",

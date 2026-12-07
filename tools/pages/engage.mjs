@@ -36,7 +36,7 @@ export default {
   description: "Nineteen Dawn Alliance bureaus across the seven regions: addresses, opening hours and telephone numbers, plus the feedback form.",
   body: [
     pagehead({
-      trail: [{ label: "Home", href: "{{B}}" }, { label: "Take part" }, { label: "Find a bureau" }],
+      trail: [{ label: "Home", href: "{{B}}" }, { label: "Our story", href: "{{B}}about/" }, { label: "Find a bureau" }],
       label: "Take part",
       title: "Nineteen doors, seven regions.",
       lede: "Every bureau is open to members and to anyone with a question. There is a table, a chair, and somebody whose job is to write down what you came about.",

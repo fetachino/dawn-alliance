@@ -101,7 +101,7 @@ export default {
     '      <a class="link link--light" href="{{B}}about/">Read the party constitution in brief</a>',
     "    </div>",
     '    <div class="story__panel">',
-    "      " + quote("The party is not the leader. The leader is the party's employee, and the members are its shareholders.", "Fatou Ndiago, Secretary-General"),
+    "      " + quote("The party is not the leader. The leader is the party’s employee, and the members are its shareholders.", "Fatou Ndiago, Secretary-General", { light: true }),
     "    </div>",
     "  </div>",
     "</section>",
