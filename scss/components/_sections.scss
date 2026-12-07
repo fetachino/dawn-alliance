@@ -1612,16 +1612,12 @@
   }
 
   // A select is the one field the browser draws for itself: the closed control
-  // here, and the open list below, so no engine can fall back to its own chrome
-  // (on Windows a white box with a black wedge, whatever the theme).
+  // here, and the open list below. It keeps its native appearance deliberately:
+  // replaced, Chromium paints the field opaque white under our own background and
+  // the box goes pale on any dark panel. The colours below are what it follows.
   select {
-    appearance: none;
-    background-image: linear-gradient(45deg, transparent 50%, $ink 50%),
-      linear-gradient(135deg, $ink 50%, transparent 50%);
-    background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%;
-    background-size: 6px 6px, 6px 6px;
-    background-repeat: no-repeat;
-    padding-right: 2rem;
+    background-color: $white;
+    color: $ink;
     cursor: pointer;
     text-overflow: ellipsis;
 

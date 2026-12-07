@@ -182,6 +182,8 @@ function footer(base) {
     '        <img src="' + base + 'assets/emblem.svg" alt="" width="56" height="59">',
     '        <p class="footer__word"><span>Dawn</span> <span>Alliance</span></p>',
     '        <p class="footer__place">Republic of Solanga</p>',
+    '        <p class="footer__motto">\u201cPeace. Progress. Unity.\u201d</p>',
+    '        <p class="footer__note">In government since January 2022. 214 branches, seven regions, and a bureau open to anyone with a question.</p>',
     '        <ul class="footer__social">',
     ...CHANNELS.map(
       (c) =>

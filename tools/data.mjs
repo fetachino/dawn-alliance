@@ -42,13 +42,13 @@ export const SECRETARIAT = [
 ];
 
 export const REGIONAL_CHAIRS = [
-  { region: "Kélimane", chair: "Sokhna Diarra", since: 2019, offices: 4, women: "Adja Fatima Sow" },
-  { region: "Bas-Solanga", chair: "Ibrahima Tandine", since: 2020, offices: 3, women: "Awa Cissé" },
-  { region: "Haut-Solanga", chair: "Adama Kédou", since: 2018, offices: 3, women: "Hawa Béye" },
-  { region: "Ndamba", chair: "Mariama Sanka", since: 2021, offices: 3, women: "Ndey Sillah" },
-  { region: "Fouta", chair: "Ousmane Dembé", since: 2019, offices: 2, women: "Binta Diallo" },
-  { region: "Moriba", chair: "Binta Kora", since: 2022, offices: 2, women: "Oumie Sanneh" },
-  { region: "Îles de la Solanga", chair: "Lamine Emane", since: 2020, offices: 2, women: "Isatou Kebbeh" },
+  { region: "Kélimane", chair: "Sokhna Diarra", since: 2019, offices: 4, womenOrganiser: "Adja Fatima Sow" },
+  { region: "Bas-Solanga", chair: "Ibrahima Tandine", since: 2020, offices: 3, womenOrganiser: "Awa Cissé" },
+  { region: "Haut-Solanga", chair: "Adama Kédou", since: 2018, offices: 3, womenOrganiser: "Hawa Béye" },
+  { region: "Ndamba", chair: "Mariama Sanka", since: 2021, offices: 3, womenOrganiser: "Ndey Sillah" },
+  { region: "Fouta", chair: "Ousmane Dembé", since: 2019, offices: 2, womenOrganiser: "Binta Diallo" },
+  { region: "Moriba", chair: "Binta Kora", since: 2022, offices: 2, womenOrganiser: "Oumie Sanneh" },
+  { region: "Îles de la Solanga", chair: "Lamine Emane", since: 2020, offices: 2, womenOrganiser: "Isatou Kebbeh" },
 ];
 
 // 61 members of the Assembly, one per constituency. The party holds 61 of the

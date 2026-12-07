@@ -24,6 +24,9 @@ export default {
     '      <p class="eyebrow"><span class="eyebrow__mark"></span>Leader of the Alliance</p>',
     '      <h2 class="profile__title">A water engineer who kept a notebook.</h2>',
     prose(LEADER.bio),
+    '      <dl class="profile__facts">' +
+      LEADER.facts.map((f) => "<div><dt>" + f.k + "</dt><dd>" + f.v + "</dd></div>").join("") +
+      "</dl>",
     "      " + quote("I have never met a village that wanted a speech. They want the pipe.", "Awa Sélane"),
     "    </div>",
     "  </div>",
@@ -60,24 +63,30 @@ export default {
     '      <h2 class="section__title">Seven chairs, nineteen bureaus.</h2>',
     '      <p class="section__lede">Regional chairs are elected by the regional assemblies and sit on the national council with the secretariat and the wings.</p>',
     "    </div>",
-    '    <div class="table-wrap" data-reveal>',
-    '      <table class="table">',
-    "        <thead><tr><th scope=\"col\">Region</th><th scope=\"col\">Chair</th><th scope=\"col\">Since</th><th scope=\"col\">Bureaus</th><th scope=\"col\">Projects</th></tr></thead>",
-    "        <tbody>",
+    '    <div class="chairs">',
     REGIONAL_CHAIRS.map(
       (r) =>
-        "          <tr><th scope=\"row\">" +
+        '      <article class="chair" data-reveal>\n' +
+        '        <p class="chair__region">' +
         r.region +
-        "</th><td>" +
+        "</p>\n" +
+        '        <h3 class="chair__name">' +
         r.chair +
-        "</td><td>" +
+        "</h3>\n" +
+        '        <p class="chair__role">Regional chair since ' +
         r.since +
-        "</td><td>" +
+        " · " +
         r.offices +
-        '</td><td><a class="table__link" href="{{B}}#regions">See the record</a></td></tr>'
+        (r.offices === 1 ? " bureau" : " bureaus") +
+        "</p>\n" +
+        '        <p class="chair__women"><span>Women\u2019s organiser</span>' +
+        r.womenOrganiser +
+        "</p>\n" +
+        '        <a class="chair__link" href="{{B}}engage/">Find the ' +
+        (r.offices === 1 ? "bureau" : "bureaus") +
+        "</a>\n" +
+        "      </article>"
     ).join("\n"),
-    "        </tbody>",
-    "      </table>",
     "    </div>",
     '    <p class="source">Bureaus include the regional office and its branches; the full list is on the <a href="{{B}}engage/">find a bureau</a> page.</p>',
     "  </div>",

@@ -228,7 +228,7 @@
   display: grid;
   gap: clamp(1.75rem, 4vw, 3.25rem);
   align-items: start;
-  @include mq(lg) { grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr); }
+  @include mq(md) { grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.28fr); }
 
   &__art {
     background: $ink;
@@ -256,6 +256,36 @@
     font-size: 0.7rem;
     @include uppercase(0.1em);
     color: $muted;
+  }
+
+  // The offices she holds, in the order she took them on.
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-block: 0.35rem 1.4rem;
+    border-top: 1px solid $ink;
+    max-width: 40rem;
+
+    div {
+      padding-block: 0.6rem;
+      border-bottom: 1px solid rgba(7, 19, 28, 0.14);
+    }
+
+    dt {
+      font-size: 0.56rem;
+      font-weight: 600;
+      @include uppercase(0.14em);
+      color: $muted;
+    }
+
+    dd {
+      margin-top: 0.2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-variation-settings: "wght" 600;
+      color: $ink;
+    }
   }
 
   &__copy {
@@ -322,6 +352,72 @@
     font-size: 0.64rem;
     @include uppercase(0.1em);
     color: $muted-light;
+  }
+}
+
+// Regional chairs -------------------------------------------------------
+// Seven cards rather than a table: each region gets a name, a chair and the
+// organiser the women's wing elected, in the order the map reads.
+.chairs {
+  border-top: 1px solid $ink;
+  display: grid;
+  @include mq(sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include mq(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.chair {
+  padding: 1.25rem 0 1.35rem;
+  border-bottom: 1px solid rgba(7, 19, 28, 0.14);
+  @include mq(sm) { padding-right: clamp(1rem, 2vw, 1.75rem); }
+
+  &__region {
+    font-size: 0.62rem;
+    font-weight: 600;
+    @include uppercase(0.16em);
+    color: $red;
+  }
+
+  &__name {
+    margin-top: 0.45rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+  }
+
+  &__role {
+    margin-top: 0.3rem;
+    font-size: 0.74rem;
+    color: $muted;
+  }
+
+  &__women {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(7, 19, 28, 0.1);
+    font-size: 0.85rem;
+    color: $ink-2;
+
+    span {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.58rem;
+      font-weight: 600;
+      @include uppercase(0.14em);
+      color: $muted;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    @include uppercase(0.1em);
+    color: $blue-2;
+    border-bottom: 1px solid rgba(10, 134, 172, 0.3);
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover { color: $ink; border-color: $ink; }
   }
 }
 
@@ -1281,12 +1377,7 @@
     border-radius: 0;
     font-size: 0.9rem;
     color: $ink;
-    appearance: none;
-    background-image: linear-gradient(45deg, transparent 50%, $ink 50%),
-      linear-gradient(135deg, $ink 50%, transparent 50%);
-    background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%;
-    background-size: 6px 6px, 6px 6px;
-    background-repeat: no-repeat;
+    cursor: pointer;
 
     &:focus { outline: none; border-color: $blue; box-shadow: 0 0 0 3px rgba(10, 134, 172, 0.16); }
   }
@@ -1504,6 +1595,10 @@
   background: transparent;
   border: 0;
   padding: 0;
+  // The list a <select> opens is drawn by the browser, and on Windows it follows
+  // color-scheme rather than any background we set on the options. Without this a
+  // dark form opens a white menu.
+  color-scheme: dark;
 
   .field__label { color: rgba(247, 244, 236, 0.55); }
 
@@ -1515,9 +1610,10 @@
     color: $paper;
   }
 
+  // A native select draws its own arrow, so the dark form only sets its colours:
+  // the field stays opaque, and it is ink rather than the form's translucent white.
   .field select {
-    background-image: linear-gradient(45deg, transparent 50%, $paper 50%),
-      linear-gradient(135deg, $paper 50%, transparent 50%);
+    background-color: #101d26;
 
     // The list the browser opens is a separate surface: give it the ink
     // background here too, so a dark form never flashes a white menu.
