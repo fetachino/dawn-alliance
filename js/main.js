@@ -234,6 +234,10 @@
   });
 
   /* Nav menus --------------------------------------------------------- */
+  // On a pointer device the panel opens on hover and stays open until the
+  // pointer leaves it — or until the button is clicked, which pins it open so
+  // that nobody loses the menu on the way to a link.
+  var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var toggles = document.querySelectorAll("[data-nav-toggle]");
   var closeMenus = function (except) {
     toggles.forEach(function (btn) {
@@ -244,12 +248,11 @@
     });
   };
   toggles.forEach(function (btn) {
-    var panelId = btn.getAttribute("aria-controls");
-    var panelEl = document.getElementById(panelId);
-    if (!panelEl) return;
+    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
     var open = function (state) {
       btn.setAttribute("aria-expanded", String(state));
-      panelEl.hidden = !state;
+      panel.hidden = !state;
     };
     btn.addEventListener("click", function (event) {
       event.stopPropagation();
@@ -258,31 +261,43 @@
       open(next);
     });
     btn.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowDown" && btn.getAttribute("aria-expanded") !== "true") {
-        event.preventDefault();
-        closeMenus(btn);
-        open(true);
-        var first = panelEl.querySelector("a");
-        if (first) first.focus();
-      }
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      closeMenus(btn);
+      open(true);
+      var first = panel.querySelector("a");
+      if (first) first.focus();
     });
-    panelEl.addEventListener("click", function (event) {
+    // A link in the panel is always clickable, whatever the pointer did.
+    panel.addEventListener("click", function (event) {
       if (event.target.closest("a")) open(false);
     });
-    panelEl.addEventListener("keydown", function (event) {
+    panel.addEventListener("keydown", function (event) {
       if (event.key !== "Escape") return;
       open(false);
       btn.focus();
     });
+    if (!hoverable) return;
+    var hovered = false;
     btn.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) { closeMenus(btn); open(true); }
+      hovered = true;
+      closeMenus(btn);
+      open(true);
     });
     var host = btn.closest(".nav__item");
-    if (host) {
-      host.addEventListener("mouseleave", function () {
-        if (window.matchMedia("(hover: hover)").matches) open(false);
-      });
-    }
+    // The panel hangs a little below its list item, so the pointer leaves the
+    // item on its way down to the links. Close only if, a moment later, it is
+    // not over the item and not over the panel — which is the path to a link.
+    var stepOut = function () {
+      window.setTimeout(function () {
+        hovered = false;
+        if (host && host.matches(":hover")) return;
+        if (panel.matches(":hover")) return;
+        open(false);
+      }, 90);
+    };
+    if (host) host.addEventListener("mouseleave", stepOut);
+    panel.addEventListener("mouseleave", stepOut);
   });
   document.addEventListener("click", function (event) {
     if (!event.target.closest(".nav__item--menu")) closeMenus(null);
