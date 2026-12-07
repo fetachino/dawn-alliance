@@ -61,6 +61,7 @@ export const REGIONAL_CHAIRS = [
 export const ALLIES = [
   {
     name: "Coastal Union",
+    mark: { glyph: "wave", colour: "#0E6E8A" },
     region: "Bas-Solanga · Îles de la Solanga",
     seats: 9,
     since: "Confidence agreement, January 2022",
@@ -68,6 +69,7 @@ export const ALLIES = [
   },
   {
     name: "Rural Accord",
+    mark: { glyph: "furrow", colour: "#3F7A52" },
     region: "Haut-Solanga · Fouta · Moriba",
     seats: 5,
     since: "Agreement, March 2023",
@@ -75,6 +77,7 @@ export const ALLIES = [
   },
   {
     name: "Independent Group of Seven",
+    mark: { glyph: "seven", colour: "#8A5A2B" },
     region: "Kélimane · Ndamba",
     seats: 2,
     since: "Agreement, October 2023",

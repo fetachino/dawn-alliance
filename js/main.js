@@ -515,13 +515,23 @@
   }
 
   /* Bureau finder ----------------------------------------------------- */
+  // One control drives both halves: the list and the nineteen pins on the map.
   var finder = document.querySelector("[data-finder]");
   if (finder) {
     var finderSelect = finder.querySelector("[data-finder-select]");
     var finderList = finder.querySelector("[data-finder-list]");
     var finderCount = finder.querySelector("[data-finder-count]");
     var finderEmpty = finder.querySelector("[data-finder-empty]");
+    var finderNear = finder.querySelector("[data-finder-near]");
     var bureaus = finderList ? Array.prototype.slice.call(finderList.querySelectorAll("[data-bureau]")) : [];
+    var pins = finder ? Array.prototype.slice.call(finder.querySelectorAll("[data-pin]")) : [];
+
+    var setActive = function (index) {
+      pins.forEach(function (pin) {
+        pin.classList.toggle("is-active", pin.getAttribute("data-pin") === String(index));
+      });
+    };
+
     var applyFinder = function () {
       var want = finderSelect ? finderSelect.value : "all";
       var shown = 0;
@@ -530,10 +540,118 @@
         bureau.hidden = !show;
         if (show) shown += 1;
       });
+
+      // A pin in another region is dimmed, not removed: the country stays whole.
+      pins.forEach(function (pin) {
+        pin.classList.toggle("is-dim", want !== "all" && pin.getAttribute("data-region") !== want);
+      });
+
       if (finderCount) finderCount.textContent = shown + (shown === 1 ? " bureau" : " bureaus");
       if (finderEmpty) finderEmpty.hidden = shown !== 0;
     };
-    if (finderSelect) finderSelect.addEventListener("change", applyFinder);
+
+    var on = function (el, type, fn) { if (el) el.addEventListener(type, fn); };
+
+    // Filtering again drops the distances: they belong to one answer only.
+    var clearDistances = function () {
+      bureaus.forEach(function (bureau) {
+        bureau.style.order = "";
+        var slot = bureau.querySelector("[data-bureau-distance]");
+        if (slot) slot.textContent = bureau.getAttribute("data-region");
+      });
+    };
+
+    on(finderSelect, "change", function () { applyFinder(); setActive(null); clearDistances(); });
+
+    // Pointing at a bureau names its pin, and the other way round.
+    bureaus.forEach(function (bureau, index) {
+      on(bureau, "mouseenter", function () { setActive(index); });
+      on(bureau, "focusin", function () { setActive(index); });
+      on(bureau, "mouseleave", function () { setActive(null); });
+      on(bureau, "focusout", function () { setActive(null); });
+    });
+
+    pins.forEach(function (pin) {
+      on(pin, "click", function () {
+        var index = Number(pin.getAttribute("data-pin"));
+        var bureau = bureaus[index];
+        setActive(index);
+        if (bureau) {
+          bureau.hidden = false;
+          bureau.scrollIntoView({ block: "center", behavior: "smooth" });
+          var link = bureau.querySelector("a");
+          if (link) link.focus({ preventScroll: true });
+        }
+      });
+    });
+
+    // The browser's location, only when the button is pressed. Distances are
+    // straight lines: the site says so rather than pretending otherwise.
+    on(finderNear, "click", function () {
+      if (finderNear.disabled) return;
+      finderNear.disabled = true;
+      finderNear.textContent = "Locating";
+
+      var reset = function (message) {
+        finderNear.disabled = false;
+        finderNear.textContent = "Find near me";
+        if (finderEmpty) {
+          finderEmpty.textContent = message;
+          finderEmpty.hidden = false;
+        }
+      };
+
+      if (!navigator.geolocation) return reset("This browser does not give a location. Choose a region instead.");
+
+      var haversine = function (lat1, lng1, lat2, lng2) {
+        var rad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * rad;
+        var dLng = (lng2 - lng1) * rad;
+        var a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      };
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          var lat = pos.coords.latitude;
+          var lng = pos.coords.longitude;
+          var ordered = bureaus.map(function (bureau) {
+            return {
+              bureau: bureau,
+              km: haversine(
+                lat,
+                lng,
+                Number(bureau.getAttribute("data-lat")),
+                Number(bureau.getAttribute("data-lng"))
+              ),
+            };
+          });
+
+          ordered.sort(function (a, b) { return a.km - b.km; });
+          ordered.forEach(function (entry, order) {
+            entry.bureau.style.order = order;
+            entry.bureau.hidden = false;
+            var slot = entry.bureau.querySelector("[data-bureau-distance]");
+            if (slot) slot.textContent = Math.round(entry.km) + " km away";
+          });
+
+          if (finderSelect) finderSelect.value = "all";
+          pins.forEach(function (pin) { pin.classList.remove("is-dim"); });
+          if (finderCount) finderCount.textContent = bureaus.length + " bureaus, nearest first";
+          if (finderEmpty) finderEmpty.hidden = true;
+
+          finderNear.disabled = false;
+          finderNear.textContent = "Find near me";
+        },
+        function () {
+          reset("No location given. Choose a region instead.");
+        },
+        { timeout: 10000, maximumAge: 60000 }
+      );
+    });
+
     applyFinder();
   }
 

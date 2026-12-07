@@ -2,14 +2,49 @@
 // because the navigation links back into them from every other page.
 
 import { ALLIES, NINE_POINTS, SPEECH, SOCIAL_POSTS, MOTTO } from "../data.mjs";
+import { mapArt, REGION_NOTES } from "./_map.mjs";
 
 // The coalition, as a moving strip of badges: the party (61 seats), the three
 // allied groups (16 between them), then the party again so the strip cycles.
-const chip = (name, seats, { self = false, mark = "" } = {}) =>
-  '<li class="coalition-chip' + (self ? " coalition-chip--self" : "") + '">' +
-  '<span class="coalition-chip__mark" aria-hidden="true">' + (mark || name.charAt(0)) + "</span>" +
-  '<span class="coalition-chip__name">' + name + "<small>" + seats + (seats === 1 ? " seat" : " seats") + "</small></span>" +
-  "</li>";
+// Each ally has a drawn mark of its own, in its own colour: the strip then reads
+// as four parties, not four initials. The party itself carries its emblem.
+const ALLY_GLYPH = {
+  // Drawn at 60 by 48 and shown at about 15px wide, so every mark is two or three
+  // thick strokes and nothing finer.
+  wave:
+    '<path d="M4 10 L24 8 L44 8 L56 9 L56 24 C48 23 42 16 32 16 C22 16 16 25 4 25 Z"/>' +
+    '<path d="M4 28 C14 27 24 24 34 25 L56 26 L56 40 C44 39 34 33 24 34 C16 34 10 38 4 39 Z"/>',
+  furrow:
+    '<rect x="4" y="30" width="52" height="7" transform="rotate(-6 30 33)"/>' +
+    '<rect x="4" y="18" width="46" height="6" transform="rotate(-7 27 21)"/>' +
+    '<rect x="16" y="4" width="5" height="20"/>' +
+    '<rect x="16" y="24" width="24" height="5"/>',
+  seven:
+    '<path d="M12 34 L20 12 L28 12 L20 44 L8 44 Z"/>' +
+    '<path d="M29 20 L25 44 L15 44 L18 30 Z"/>' +
+    '<rect x="28" y="8" width="24" height="7"/>' +
+    '<rect x="33" y="15" width="6" height="24"/>',
+};
+const chip = (name, seats, { self = false, mark = null, colour = "" } = {}) => {
+  const badge = self
+    ? '<img class="coalition-chip__emblem" src="{{B}}assets/emblem.svg" alt="" width="18" height="19">'
+    : '<svg class="coalition-chip__glyph" viewBox="0 0 60 48" aria-hidden="true">' + (ALLY_GLYPH[mark] || "") + "</svg>";
+  return (
+    '<li class="coalition-chip' +
+    (self ? " coalition-chip--self" : " coalition-chip--ally") +
+    (colour ? '" style="--ally: ' + colour + '">' : '">') +
+    '<span class="coalition-chip__mark">' +
+    badge +
+    "</span>" +
+    '<span class="coalition-chip__name">' +
+    name +
+    "<small>" +
+    seats +
+    (seats === 1 ? " seat" : " seats") +
+    "</small></span>" +
+    "</li>"
+  );
+};
 
 const point = (p) =>
   '          <li class="plan__point"><span class="plan__n">' +
@@ -37,8 +72,8 @@ const POSTS_HTML = SOCIAL_POSTS.map(post).join("\n");
 const SPEECH_HTML = SPEECH.paras.map((x) => "            <p>" + x.text + "</p>").join("\n");
 
 const COALITION_CHIPS = [
-  chip("Dawn Alliance", 61, { self: true, mark: "DA" }),
-  ...ALLIES.map((a) => chip(a.name, a.seats)),
+  chip("Dawn Alliance", 61, { self: true }),
+  ...ALLIES.map((a) => chip(a.name, a.seats, { mark: a.mark.glyph, colour: a.mark.colour })),
 ].join("");
 
 export default {
@@ -256,18 +291,7 @@ export default {
 
         <div class="regions__grid">
           <div class="map__frame">
-<svg class="map" viewBox="0 0 400 520" role="img" aria-labelledby="map-title map-desc">
-  <title id="map-title">The Republic of Solanga, by region</title>
-  <desc id="map-desc">A stylised map of Solanga divided into six regions (Haut-Solanga, Fouta, Kélimane, Ndamba, Bas-Solanga and Moriba) plus the offshore Îles de la Solanga. The selected region is highlighted.</desc>
-  <g class="map__region" data-region="haut"><path d="M208.0,172.8 L144.4,32.9 L170.0,36.0 L214.0,24.0 L262.0,30.0 L300.0,18.0 L340.0,40.0 L356.0,66.0 L352.0,104.0 L366.0,140.0 L364.6,144.9 Z"/><text x="268" y="82">Haut-Solanga</text></g>
-  <g class="map__region" data-region="fouta"><path d="M70.0,42.0 L120.0,30.0 L144.4,32.9 L208.0,172.8 L191.4,203.2 L69.1,213.6 L66.0,206.0 L82.0,172.0 L68.0,138.0 L84.0,106.0 L72.0,74.0 Z"/><text x="104" y="152">Fouta</text></g>
-  <g class="map__region" data-region="ndamba"><path d="M220.1,326.2 L217.6,324.3 L191.4,203.2 L208.0,172.8 L364.6,144.9 L356.0,176.0 L370.0,210.0 L358.0,248.0 L370.0,282.0 L363.3,304.7 Z"/><text x="300" y="230">Ndamba</text></g>
-  <g class="map__region" data-region="kelimane"><path d="M191.4,203.2 L217.6,324.3 L70.1,346.0 L66.0,340.0 L82.0,306.0 L64.0,272.0 L80.0,240.0 L69.1,213.6 Z"/><text x="110" y="272">Kélimane</text></g>
-  <g class="map__region" data-region="bas"><path d="M217.6,324.3 L220.1,326.2 L228.7,488.5 L222.0,492.0 L190.0,480.0 L158.0,492.0 L126.0,480.0 L100.0,494.0 L78.0,468.0 L88.0,436.0 L72.0,404.0 L88.0,372.0 L70.1,346.0 Z"/><text x="146" y="420">Bas-Solanga</text></g>
-  <g class="map__region" data-region="moriba"><path d="M220.1,326.2 L363.3,304.7 L360.0,316.0 L372.0,348.0 L356.0,380.0 L362.0,414.0 L344.0,446.0 L316.0,468.0 L286.0,482.0 L252.0,476.0 L228.7,488.5 Z"/><text x="312" y="398">Moriba</text></g>
-  <g class="map__region" data-region="iles"><path d="M30.0,286.0 L40.0,280.0 L48.0,288.0 L46.0,298.0 L36.0,302.0 L28.0,296.0 Z"/><path d="M18.0,330.0 L28.0,322.0 L38.0,330.0 L36.0,342.0 L24.0,344.0 L16.0,338.0 Z"/><path d="M40.0,366.0 L48.0,362.0 L54.0,368.0 L52.0,376.0 L44.0,378.0 L38.0,373.0 Z"/><text x="30" y="356" class="map__isles">Îles</text></g>
-  <g class="map__scale" aria-hidden="true"><path d="M296,498 h72"/><path d="M296,494 v8 M332,496 v4 M368,494 v8"/><text x="296" y="512">0</text><text x="368" y="512">120 km</text></g>
-</svg>
+${mapArt()}
           </div>
           <div class="regions__side">
             <div class="region__panel">
@@ -275,7 +299,7 @@ export default {
                 <p class="region__count" data-region-count>Region 03 of 07</p>
                 <h3 class="region__name" data-region-name>Kélimane</h3>
               </div>
-              <p class="region__note" data-region-note>The capital region: the riverfront works, the Kélimane North water plant and the port road.</p>
+              <p class="region__note" data-region-note>${REGION_NOTES["Kélimane"]}</p>
               <dl class="region__stats">
                 <div><dt>Projects</dt><dd data-region-projects>112</dd></div>
                 <div><dt>Road built</dt><dd data-region-road>310 km</dd></div>

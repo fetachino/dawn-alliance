@@ -1,6 +1,6 @@
 import { BUREAUS } from "../data.mjs";
 import { pagehead } from "./_lib.mjs";
-import { bureauMap } from "./_map.mjs";
+import { mapArt } from "./_map.mjs";
 
 const REGIONS = ["Kélimane", "Bas-Solanga", "Haut-Solanga", "Ndamba", "Fouta", "Moriba", "Îles de la Solanga"];
 
@@ -9,9 +9,13 @@ const card = (b, i) =>
   b.region +
   '" data-pin-ref="' +
   i +
+  '" data-lat="' +
+  b.lat +
+  '" data-lng="' +
+  b.lng +
   '">\n          <div class="bureau__head">\n            <h3 class="bureau__name">' +
   b.name +
-  '</h3>\n            <span class="bureau__region">' +
+  '</h3>\n            <span class="bureau__region" data-bureau-distance>' +
   b.region +
   '</span>\n          </div>\n          <p class="bureau__address">' +
   b.address +
@@ -52,7 +56,7 @@ export default {
     '        <button class="finder__near" type="button" data-finder-near>Find near me</button>',
     '        <p class="finder__count" role="status" data-finder-count>19 bureaus</p>',
     "      </div>",
-    bureauMap(BUREAUS),
+    '    <div class="finder__map">' + mapArt({ kind: "finder", pins: true }) + "</div>",
     '      <div class="bureaus" data-finder-list>',
     BUREAUS.map((b, i) => card(b, i)).join("\n"),
     "      </div>",
