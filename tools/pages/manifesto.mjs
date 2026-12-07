@@ -21,16 +21,16 @@ const chapter = (c) =>
   c.title +
   '</h2>\n        <p class="chapter__lead">' +
   c.lead +
-  '</p>\n        <div class="chapter__grid">\n          <div class="chapter__col">\n            <h3 class="chapter__label">Achieved 2022–2026</h3>\n            <ul class="chapter__list">\n' +
+  '</p>\n        <div class="chapter__grid">\n          <div class="chapter__col">\n            <h3 class="chapter__label">Achieved 2022-2026</h3>\n            <ul class="chapter__list">\n' +
   c.achievements.map((a) => "              <li>" + a + "</li>").join("\n") +
-  '\n            </ul>\n          </div>\n          <div class="chapter__col chapter__col--next">\n            <h3 class="chapter__label">The way forward 2027–2031</h3>\n            <ul class="chapter__list">\n' +
+  '\n            </ul>\n          </div>\n          <div class="chapter__col chapter__col--next">\n            <h3 class="chapter__label">The way forward 2027-2031</h3>\n            <ul class="chapter__list">\n' +
   c.commitments.map((a) => "              <li>" + a + "</li>").join("\n") +
   "\n            </ul>\n          </div>\n        </div>\n      </article>";
 
 export default {
   out: "manifesto/index.html",
   nav: "manifesto",
-  title: "Manifesto 2027–2031 — Dawn Alliance",
+  title: "Manifesto 2027-2031 | Dawn Alliance",
   description: "Nine chapters: what the Dawn Alliance achieved in government, and what it commits to in the next term. The full programme, published in one document.",
   body: [
     pagehead({

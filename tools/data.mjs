@@ -1,10 +1,10 @@
 // All of the site's content lives here. The pages are templates; this is the
-// record they render. Everything is invented — see the note in the footer.
+// record they render. Everything is invented; see the note in the footer.
 
 export const PARTY = {
   name: "Dawn Alliance",
   founded: "March 2016",
-  slogan: "The work continues.",
+  slogan: "Peace. Progress. Unity.",
   seats: "61 of 91",
   coalition: "77 of 91",
   branches: 214,
@@ -26,7 +26,7 @@ export const LEADER = {
   facts: [
     { k: "Born", v: "1971, Kélimane" },
     { k: "Trained as", v: "Water engineer" },
-    { k: "Mayor of Kélimane", v: "2013–2021" },
+    { k: "Mayor of Kélimane", v: "2013-2021" },
     { k: "Leader of the Alliance", v: "Since 2018" },
     { k: "President", v: "Since 17 January 2022" },
   ],
@@ -42,18 +42,18 @@ export const SECRETARIAT = [
 ];
 
 export const REGIONAL_CHAIRS = [
-  { region: "Kélimane", chair: "Sokhna Diarra", since: 2019, offices: 4 },
-  { region: "Bas-Solanga", chair: "Ibrahima Tandine", since: 2020, offices: 3 },
-  { region: "Haut-Solanga", chair: "Adama Kédou", since: 2018, offices: 3 },
-  { region: "Ndamba", chair: "Mariama Sanka", since: 2021, offices: 3 },
-  { region: "Fouta", chair: "Ousmane Dembé", since: 2019, offices: 2 },
-  { region: "Moriba", chair: "Binta Kora", since: 2022, offices: 2 },
-  { region: "Îles de la Solanga", chair: "Lamine Emane", since: 2020, offices: 2 },
+  { region: "Kélimane", chair: "Sokhna Diarra", since: 2019, offices: 4, women: "Adja Fatima Sow" },
+  { region: "Bas-Solanga", chair: "Ibrahima Tandine", since: 2020, offices: 3, women: "Awa Cissé" },
+  { region: "Haut-Solanga", chair: "Adama Kédou", since: 2018, offices: 3, women: "Hawa Béye" },
+  { region: "Ndamba", chair: "Mariama Sanka", since: 2021, offices: 3, women: "Ndey Sillah" },
+  { region: "Fouta", chair: "Ousmane Dembé", since: 2019, offices: 2, women: "Binta Diallo" },
+  { region: "Moriba", chair: "Binta Kora", since: 2022, offices: 2, women: "Oumie Sanneh" },
+  { region: "Îles de la Solanga", chair: "Lamine Emane", since: 2020, offices: 2, women: "Isatou Kebbeh" },
 ];
 
 // 61 members of the Assembly, one per constituency. The party holds 61 of the
 // 91 seats and governs with three allied groups holding another 16, so the
-// coalition commands 77 — a majority, and four short of the two-thirds needed
+// coalition commands 77, a majority, and four short of the two-thirds needed
 // to amend the constitution. These are the 61.
 
 // The groups that support the government in the Assembly. Invented, like
@@ -171,7 +171,7 @@ export const POSTS = [
       "The Alliance has followed the dispute between the Fouta regional council and the national water utility over the Saré pipeline with concern. The pipeline serves 41 villages and 63,000 people, and it has been running at reduced pressure since October.",
       "The party's position is simple. Both sides should publish the figures they are arguing from: the yield of the borehole field, the cost per cubic metre, and the tariff the council proposes to charge. The disagreement is about numbers, and numbers can be checked.",
       "The Alliance's regional chair in Fouta, Ousmane Dembé, has offered to host a joint meeting in Saré on 12 December. The utility and the council have both accepted.",
-      "The party will not campaign in Fouta while the meeting is unresolved. The record in the region — 88 villages connected, 248 kilometres of road — can be discussed afterwards.",
+      "The party will not campaign in Fouta while the meeting is unresolved. The record in the region, 88 villages connected and 248 kilometres of road, can be discussed afterwards.",
     ],
   },
   {
@@ -182,7 +182,7 @@ export const POSTS = [
     lede: "Ninety-six clinics have opened since 2022. The last nine, in Haut-Solanga and Moriba, were finished three weeks before the rains closed the roads.",
     body: [
       "Nine health centres opened in October, bringing the total since 2022 to ninety-six. Six are in Haut-Solanga and three in Moriba, where the nearest clinic was previously a two-hour walk in the dry season and unreachable in the wet.",
-      "Each centre has a maternity room, a cold chain for vaccines, and a resident midwife. Between them they cover 74,000 people. The Ministry of Health puts the cost at 1.9 billion sana, or about 20 million per centre — a figure the opposition has disputed and the audit publishes in full.",
+      "Each centre has a maternity room, a cold chain for vaccines, and a resident midwife. Between them they cover 74,000 people. The Ministry of Health puts the cost at 1.9 billion sana, or about 20 million per centre, a figure the opposition has disputed and the audit publishes in full.",
       "The government's target was one hundred clinics by the end of 2026. Four remain, all in the Îles, where construction is limited by the barge schedule. They are due in February.",
       "Under-five mortality has fallen 31 per cent since 2021, and 214,000 mothers have been seen by a trained midwife. The clinics are the least photographed part of the record and the part that matters most.",
     ],
@@ -195,7 +195,7 @@ export const POSTS = [
     lede: "The third ordinary congress of the Dawn Alliance will be held in Kélimane on 12 December 2026. Delegates from all 214 branches are invited.",
     body: [
       "In accordance with article 14 of the party's constitution, notice is given that the third ordinary congress will be held at the Kélimane Congress Hall on Saturday 12 December 2026, beginning at 09:00.",
-      "The congress will receive the secretary-general's report, the treasurer's accounts for the year to September, and the report of the policy committee on the 2027–2031 programme. It will also elect the national secretariat for the coming term.",
+      "The congress will receive the secretary-general's report, the treasurer's accounts for the year to September, and the report of the policy committee on the 2027-2031 programme. It will also elect the national secretariat for the coming term.",
       "Each branch may send two delegates, one of whom must be a woman. Branches with more than 150 members may send three. Registration closes on 28 November; the forms are held at the regional bureaus and in the member app.",
       "The congress is open to the press. Accreditation is handled by the press office, and the sessions on the programme will be streamed from the social channels.",
     ],
@@ -205,12 +205,12 @@ export const POSTS = [
     title: "Kélimane to Ndamba: nine hours to three",
     date: "2026-10-28",
     kind: "Record",
-    lede: "The last 41 kilometres of the Kélimane–Ndamba road were surfaced in September. The journey that took nine hours in 2021 now takes three hours and twenty minutes.",
+    lede: "The last 41 kilometres of the Kélimane-Ndamba road were surfaced in September. The journey that took nine hours in 2021 now takes three hours and twenty minutes.",
     body: [
       "The road between Kélimane and Ndamba was, until 2022, a track that swallowed lorries in the wet season. The journey took nine hours on a good day and was often abandoned altogether.",
       "The final 41-kilometre section was surfaced in September, completing a 262-kilometre corridor. The journey now takes three hours and twenty minutes, and the bus that leaves Kélimane at six in the morning arrives before ten.",
       "The effect is visible in the market. A sack of rice that cost 21,000 sana in Ndamba in 2021 costs 15,500 today, because it no longer travels on three different vehicles. The price of tomatoes has fallen by a third.",
-      "The national road network has grown from 2,310 kilometres to 4,150 since 2021. The audit lists 1,840 kilometres of that as new construction and the rest as rehabilitation. The Kélimane–Ndamba corridor is the largest single project in the programme.",
+      "The national road network has grown from 2,310 kilometres to 4,150 since 2021. The audit lists 1,840 kilometres of that as new construction and the rest as rehabilitation. The Kélimane-Ndamba corridor is the largest single project in the programme.",
     ],
   },
   {
@@ -233,7 +233,7 @@ export const POSTS = [
     kind: "Record",
     lede: "The Alliance now has a branch in every constituency it contests. The last opened in Badiara, Moriba, with 96 founding members.",
     body: [
-      "The branch in Badiara opened on Saturday with 96 founding members, bringing the party's network to 214 branches — one for every constituency in the country.",
+      "The branch in Badiara opened on Saturday with 96 founding members, bringing the party's network to 214 branches, one for every constituency in the country.",
       "The Alliance promised a branch in each constituency at its 2016 founding. It took ten years, and the last three years were the slowest: Moriba and the Îles are expensive to reach and the party would not open an office it could not staff.",
       "Membership stands at 28,400, up from 19,100 in 2022. The party's accounts show that 61 per cent of its income comes from members' subscriptions, a figure the treasurer publishes every March.",
       "The Badiara branch meets on the first Saturday of the month at the old cooperative hall. Its first campaign, before the congress, is a vaccination drive with the regional health team.",
@@ -265,7 +265,7 @@ export const EVENTS = [
     kind: "Congress",
     status: "upcoming",
     body: [
-      "Delegates from all 214 branches meet to receive the secretary-general's report, approve the accounts, and adopt the 2027–2031 programme.",
+      "Delegates from all 214 branches meet to receive the secretary-general's report, approve the accounts, and adopt the 2027-2031 programme.",
       "Registration from 08:00. Each branch sends two delegates, one of whom must be a woman. The morning session is open to accredited press; the afternoon session on the programme is streamed.",
     ],
   },
@@ -285,7 +285,7 @@ export const EVENTS = [
   },
   {
     slug: "manifesto-launch",
-    title: "Launch of the 2027–2031 programme",
+    title: "Launch of the 2027-2031 programme",
     date: "2027-01-09",
     time: "17:00",
     place: "Riverside square, Kélimane",
@@ -380,8 +380,8 @@ export const EVENTS = [
   },
 ];
 
-// The 2027–2031 programme. Each chapter carries the record it stands on and
-// the commitments it makes — the same shape as the printed manifesto.
+// The 2027-2031 programme. Each chapter carries the record it stands on and
+// the commitments it makes, in the same shape as the printed manifesto.
 export const CHAPTERS = [
   {
     n: "01",
@@ -486,7 +486,7 @@ export const CHAPTERS = [
     lead: "Roads that stay open in August, and a ferry that runs to a timetable.",
     achievements: [
       "National road network grown from 2,310 to 4,150 kilometres.",
-      "Kélimane–Ndamba reduced from nine hours to three hours twenty.",
+      "Kélimane-Ndamba reduced from nine hours to three hours twenty.",
       "The Karone ferry terminal rebuilt, with a published sailing schedule.",
     ],
     commitments: [
@@ -529,34 +529,170 @@ export const CHAPTERS = [
   },
 ];
 
+// The nineteen bureaus. `lat` and `lng` are approximate positions inside each
+// region, used only to place the markers on the finder map.
 export const BUREAUS = [
-  { name: "National secretariat", region: "Kélimane", address: "14 Riverside Avenue, Kélimane 1042", phone: "+232 20 000 000", hours: "Mon–Fri, 09:00–17:00" },
-  { name: "Kélimane North bureau", region: "Kélimane", address: "3 Market Row, Kélimane Nord", phone: "+232 20 000 014", hours: "Mon–Sat, 09:00–18:00" },
-  { name: "Riverside branch", region: "Kélimane", address: "22 Ferry Street, Riverside", phone: "+232 20 000 021", hours: "Tue–Sat, 10:00–19:00" },
-  { name: "Ndougou branch", region: "Kélimane", address: "Old cooperative hall, Ndougou", phone: "+232 20 000 028", hours: "Mon–Fri, 16:00–19:00" },
-  { name: "Bas-Solanga regional bureau", region: "Bas-Solanga", address: "12 Coastal Road, Bakoy", phone: "+232 20 000 105", hours: "Mon–Fri, 09:00–17:00" },
-  { name: "Sindou branch", region: "Bas-Solanga", address: "Behind the fish market, Sindou", phone: "+232 20 000 112", hours: "Tue–Sat, 09:00–17:00" },
-  { name: "Kartiack branch", region: "Bas-Solanga", address: "Community centre, Kartiack", phone: "+232 20 000 119", hours: "Mon, Wed, Fri, 17:00–19:00" },
-  { name: "Haut-Solanga regional bureau", region: "Haut-Solanga", address: "1 Hill Road, Kédou", phone: "+232 20 000 201", hours: "Mon–Fri, 08:30–16:30" },
-  { name: "Fadou branch", region: "Haut-Solanga", address: "Next to the health centre, Fadou", phone: "+232 20 000 208", hours: "Tue–Sat, 09:00–16:00" },
-  { name: "Néma branch", region: "Haut-Solanga", address: "Old school, Néma", phone: "+232 20 000 215", hours: "Sat, 10:00–14:00" },
-  { name: "Ndamba regional bureau", region: "Ndamba", address: "5 Station Road, Ndamba Town", phone: "+232 20 000 301", hours: "Mon–Fri, 09:00–17:00" },
-  { name: "Louba branch", region: "Ndamba", address: "Market square, Louba", phone: "+232 20 000 308", hours: "Tue–Sat, 09:00–17:00" },
-  { name: "Sabak branch", region: "Ndamba", address: "Beside the mosque, Sabak", phone: "+232 20 000 315", hours: "Mon–Fri, 17:00–19:00" },
-  { name: "Fouta regional bureau", region: "Fouta", address: "Saré road, Fouta Central", phone: "+232 20 000 401", hours: "Mon–Fri, 09:00–16:00" },
-  { name: "Walia branch", region: "Fouta", address: "Women's centre, Walia", phone: "+232 20 000 408", hours: "Mon, Wed, Sat, 10:00–13:00" },
-  { name: "Moriba regional bureau", region: "Moriba", address: "1 Kora Road, Moriba Town", phone: "+232 20 000 501", hours: "Mon–Fri, 09:00–17:00" },
-  { name: "Badiara branch", region: "Moriba", address: "Old cooperative hall, Badiara", phone: "+232 20 000 508", hours: "Sat, 09:00–13:00" },
-  { name: "Îles regional bureau", region: "Îles de la Solanga", address: "Ferry terminal, Karone", phone: "+232 20 000 601", hours: "Mon–Fri, 08:00–16:00" },
-  { name: "Bassoul branch", region: "Îles de la Solanga", address: "School annex, Bassoul", phone: "+232 20 000 608", hours: "Tue, Thu, Sat, 10:00–14:00" },
+  { name: "National secretariat", region: "Kélimane", address: "14 Riverside Avenue, Kélimane 1042", lat: 13.46, lng: -16.69, phone: "+232 20 000 000", hours: "Mon-Fri, 09:00-17:00" },
+  { name: "Kélimane North bureau", region: "Kélimane", address: "3 Market Row, Kélimane Nord", lat: 13.53, lng: -16.66, phone: "+232 20 000 014", hours: "Mon-Sat, 09:00-18:00" },
+  { name: "Riverside branch", region: "Kélimane", address: "22 Ferry Street, Riverside", lat: 13.44, lng: -16.75, phone: "+232 20 000 021", hours: "Tue-Sat, 10:00-19:00" },
+  { name: "Ndougou branch", region: "Kélimane", address: "Old cooperative hall, Ndougou", lat: 13.4, lng: -16.6, phone: "+232 20 000 028", hours: "Mon-Fri, 16:00-19:00" },
+  { name: "Bas-Solanga regional bureau", region: "Bas-Solanga", address: "12 Coastal Road, Bakoy", lat: 12.92, lng: -16.28, phone: "+232 20 000 105", hours: "Mon-Fri, 09:00-17:00" },
+  { name: "Sindou branch", region: "Bas-Solanga", address: "Behind the fish market, Sindou", lat: 12.78, lng: -16.42, phone: "+232 20 000 112", hours: "Tue-Sat, 09:00-17:00" },
+  { name: "Kartiack branch", region: "Bas-Solanga", address: "Community centre, Kartiack", lat: 12.86, lng: -16.12, phone: "+232 20 000 119", hours: "Mon, Wed, Fri, 17:00-19:00" },
+  { name: "Haut-Solanga regional bureau", region: "Haut-Solanga", address: "1 Hill Road, Kédou", lat: 13.24, lng: -15.2, phone: "+232 20 000 201", hours: "Mon-Fri, 08:30-16:30" },
+  { name: "Fadou branch", region: "Haut-Solanga", address: "Next to the health centre, Fadou", lat: 13.12, lng: -15.42, phone: "+232 20 000 208", hours: "Tue-Sat, 09:00-16:00" },
+  { name: "Néma branch", region: "Haut-Solanga", address: "Old school, Néma", lat: 13.42, lng: -14.96, phone: "+232 20 000 215", hours: "Sat, 10:00-14:00" },
+  { name: "Ndamba regional bureau", region: "Ndamba", address: "5 Station Road, Ndamba Town", lat: 13.05, lng: -14.48, phone: "+232 20 000 301", hours: "Mon-Fri, 09:00-17:00" },
+  { name: "Louba branch", region: "Ndamba", address: "Market square, Louba", lat: 13.24, lng: -14.18, phone: "+232 20 000 308", hours: "Tue-Sat, 09:00-17:00" },
+  { name: "Sabak branch", region: "Ndamba", address: "Beside the mosque, Sabak", lat: 12.88, lng: -14.62, phone: "+232 20 000 315", hours: "Mon-Fri, 17:00-19:00" },
+  { name: "Fouta regional bureau", region: "Fouta", address: "Saré road, Fouta Central", lat: 14.32, lng: -13.94, phone: "+232 20 000 401", hours: "Mon-Fri, 09:00-16:00" },
+  { name: "Walia branch", region: "Fouta", address: "Women's centre, Walia", lat: 14.12, lng: -13.62, phone: "+232 20 000 408", hours: "Mon, Wed, Sat, 10:00-13:00" },
+  { name: "Moriba regional bureau", region: "Moriba", address: "1 Kora Road, Moriba Town", lat: 12.02, lng: -13.52, phone: "+232 20 000 501", hours: "Mon-Fri, 09:00-17:00" },
+  { name: "Badiara branch", region: "Moriba", address: "Old cooperative hall, Badiara", lat: 11.86, lng: -13.28, phone: "+232 20 000 508", hours: "Sat, 09:00-13:00" },
+  { name: "Îles regional bureau", region: "Îles de la Solanga", address: "Ferry terminal, Karone", lat: 12.44, lng: -16.98, phone: "+232 20 000 601", hours: "Mon-Fri, 08:00-16:00" },
+  { name: "Bassoul branch", region: "Îles de la Solanga", address: "School annex, Bassoul", lat: 12.62, lng: -17.12, phone: "+232 20 000 608", hours: "Tue, Thu, Sat, 10:00-14:00" },
 ];
 
+// The 2027-2031 programme, as a nine-point plan. The wording is the party's own
+// ("Nine points, one direction"); each point carries what it will do first.
+export const NINE_POINTS = [
+  {
+    n: "01",
+    slug: "governance",
+    title: "Good governance and public service",
+    promise: "A state that answers letters, publishes its contracts and can be checked.",
+    first: "A service charter in every office, with a named officer and a reply time.",
+  },
+  {
+    n: "02",
+    slug: "economy",
+    title: "The economy and jobs",
+    promise: "Growth that shows up on a payslip in Ndamba, not only in the capital.",
+    first: "A vocational campus in every region by 2029.",
+  },
+  {
+    n: "03",
+    slug: "agriculture",
+    title: "Agriculture and food security",
+    promise: "Water on the field, a cold room within reach, a price that holds at harvest.",
+    first: "Guaranteed purchase prices published before every planting season.",
+  },
+  {
+    n: "04",
+    slug: "health",
+    title: "Health and social protection",
+    promise: "A midwife within an hour, and a clinic with the drugs when you arrive.",
+    first: "Every household within five kilometres of a staffed clinic.",
+  },
+  {
+    n: "05",
+    slug: "education",
+    title: "Education and skills",
+    promise: "School through grade 12, free, with a meal and a teacher in the room.",
+    first: "Free secondary schooling, written into the budget from 2027.",
+  },
+  {
+    n: "06",
+    slug: "energy",
+    title: "Energy and water",
+    promise: "Water in the house, and a grid that holds when the sun goes down.",
+    first: "Piped water to the 180 villages still on boreholes.",
+  },
+  {
+    n: "07",
+    slug: "infrastructure",
+    title: "Infrastructure and transport",
+    promise: "A road, a ferry and a market within reach of every district.",
+    first: "The Bas-Solanga coastal road, from Bakoy to Sindou.",
+  },
+  {
+    n: "08",
+    slug: "people",
+    title: "Young people, women and sport",
+    promise: "A place for every school leaver, and a pitch in every ward.",
+    first: "A guarantee of a training place for every school leaver who wants one.",
+  },
+  {
+    n: "09",
+    slug: "world",
+    title: "Foreign policy and the diaspora",
+    promise: "A passport office that answers, and a diaspora that is heard.",
+    first: "Consular counters in the six cities where most Solangans live.",
+  },
+];
+
+// The speech the leader gave at the congress. Italics mark the lines the
+// printed programme sets in italic.
+export const SPEECH = {
+  place: "Third ordinary congress, Kélimane",
+  date: "12 December 2026",
+  minutes: 18,
+  paras: [
+    { text: "Delegates, members, and the citizens who came without a card." },
+    { text: "I am not going to spend this afternoon listing what we built. The audit was published on the fourth of December, it runs to 214 pages, and every figure in it can be checked against a contract number. That is what it is for. If you want the list, it is one click from here and it is the same list the government publishes." },
+    { text: "What I want to talk about is the part that is not finished, because that is the part I am asking you to vote for." },
+    { text: "We promised 214 things in 2021. 187 are done. 27 are in progress, with their original dates still on them. None have been abandoned, and I want to say something about that word, because a manifesto that abandons nothing is either very honest or very small. Ours is honest: the fourteen commitments in their final year are the ones nobody claps for. The second phase of the Bas-Solanga coastal road. The Moriba cold store. The two hundred new classrooms that need land we have not finished buying. They are in the audit with the reasons next to them." },
+    { text: "Then there is what comes next. Not five new promises: nine. Nine points, one direction, agreed by the policy committee and adopted by this congress. Water in the house, a grid that holds, a clinic within five kilometres, school to grade 12 free, a training place for every school leaver, a cold room within reach of every farming district, a road and a ferry to every district, a passport office that answers, and a constitution that says what a term is and how many of them one person may serve." },
+    { text: "I have heard it said that these are the promises of a party that has run out of ideas. I would put it differently. We have run out of excuses. The nine points are costed, dated and named. Where the money is not yet in the budget, the plan says so and says where it will come from. That is a harder document to write than a slogan, and a much harder one to keep." },
+    { text: "To the members here who will knock on doors for the ninth year running: I have nothing to offer you but a timetable. To the citizens who did not vote for us in 2021 and might in 2027: we are not asking to be believed. We are asking to be checked. The record is open, the plan is dated, and the date is the same for every region." },
+    /// the closing line of the speech is the slogan, in full.
+    { text: "Peace, progress and unity. Thank you." },
+  ],
+  pull: "We are not asking to be believed. We are asking to be checked.",
+};
+
+// A sample of the party's timeline, as the channels show it. Illustrative, and
+// labelled as such wherever it appears.
+export const SOCIAL_POSTS = [
+  {
+    channel: "facebook",
+    kind: "Statement",
+    hours: 4,
+    text: "The nine-point plan is adopted. Nine chapters, 81 new commitments, and the 27 still in progress carried forward with their original dates. Read it in full, or come and ask us about a single line of it at your branch.",
+    meta: "1,284 reactions · 96 comments · 212 shares",
+  },
+  {
+    channel: "x",
+    kind: "Correction",
+    hours: 7,
+    text: "Correction: yesterday’s post said 612 villages had piped water “since 2022”. The correct figure is 612 villages in total, 94 of them before 2022. The original post has not been deleted.",
+    meta: "318 reposts · 1,042 likes",
+  },
+  {
+    channel: "instagram",
+    kind: "Photograph",
+    hours: 26,
+    text: "Kédou, Haut-Solanga: the fourteenth village connected in October. The standpipe is the white one by the school gate. Contract SL-W-2026-0412, in the audit like every other.",
+    meta: "9,412 likes · 174 comments",
+  },
+  {
+    channel: "tiktok",
+    kind: "Explainer",
+    hours: 30,
+    text: "Two minutes on where the 2022-2026 budget went, sector by sector, with the audit document open on screen in the corner the whole time.",
+    meta: "88,500 views · 4,120 likes",
+  },
+  {
+    channel: "youtube",
+    kind: "Speech",
+    hours: 74,
+    text: "The leader’s speech to the congress, uncut: eighteen minutes, the questions from the floor included, and the plan the delegates adopted afterwards.",
+    meta: "12,400 views · 640 comments",
+  },
+];
+
+// The slogan, in one place. Short enough to read from the back of a hall, and
+// plain enough to be used without irony: what the country needs is not a story.
+export const MOTTO = "Peace. Progress. Unity.";
+
+// Where each channel lives. The accounts are fictional, so each link goes to the
+// platform itself rather than to a page that does not exist.
 export const CHANNELS = [
-  { id: "facebook", name: "Facebook", handle: "@dawnalliance.sl", followers: "84,200", note: "Statements, live congress sessions and the regional pages." },
-  { id: "x", name: "X", handle: "@dawnalliance", followers: "41,600", note: "The press office, the audit thread and corrections." },
-  { id: "instagram", name: "Instagram", handle: "@dawnalliance", followers: "57,900", note: "Photographs from the projects, by region." },
-  { id: "tiktok", name: "TikTok", handle: "@dawnalliance", followers: "112,400", note: "Short explainers on the budget and the water programme." },
-  { id: "youtube", name: "YouTube", handle: "Dawn Alliance", followers: "23,800", note: "Full speeches, the congress, and the audit briefing." },
+  { id: "facebook", name: "Facebook", handle: "@dawnalliance.sl", followers: "84,200", url: "https://www.facebook.com/", note: "Statements, live congress sessions and the regional pages." },
+  { id: "x", name: "X", handle: "@dawnalliance", followers: "41,600", url: "https://x.com/", note: "The press office, the audit thread and corrections." },
+  { id: "instagram", name: "Instagram", handle: "@dawnalliance", followers: "57,900", url: "https://www.instagram.com/", note: "Photographs from the projects, by region." },
+  { id: "tiktok", name: "TikTok", handle: "@dawnalliance", followers: "112,400", url: "https://www.tiktok.com/", note: "Short explainers on the budget and the water programme." },
+  { id: "youtube", name: "YouTube", handle: "Dawn Alliance", followers: "23,800", url: "https://www.youtube.com/", note: "Full speeches, the congress, and the audit briefing." },
 ];
 
 // The answers behind "Ask the record". Deliberately local: a small, honest
@@ -564,7 +700,7 @@ export const CHANNELS = [
 export const ANSWERS = [
   {
     keys: ["water", "pipe", "standpipe", "village"],
-    text: "612 villages are on piped water, up from 94 in 2021. 1.9 million people now live within 500 metres of a standpipe, and the last scheme — Kédou, in Haut-Solanga — connected 14 villages in October.",
+    text: "612 villages are on piped water, up from 94 in 2021. 1.9 million people now live within 500 metres of a standpipe, and the last scheme, at Kédou in Haut-Solanga, connected 14 villages in October.",
     href: "#regions",
     label: "See the water figures by region",
   },
@@ -606,7 +742,7 @@ export const ANSWERS = [
   },
   {
     keys: ["join", "member", "membership", "branch", "card"],
-    text: "Membership is 2,000 sana a year, or nothing if you cannot afford it — nobody is turned away for the fee. There are 214 branches, and each meets on the first Saturday of the month.",
+    text: "Membership is 2,000 sana a year, or nothing if you cannot afford it; nobody is turned away for the fee. There are 214 branches, and each meets on the first Saturday of the month.",
     href: "#join",
     label: "Join the Alliance",
   },

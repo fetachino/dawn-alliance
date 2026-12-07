@@ -4,7 +4,7 @@ import { pagehead } from "./_lib.mjs";
 export default {
   out: "social/index.html",
   nav: "take-part",
-  title: "Social media — Dawn Alliance",
+  title: "Social media | Dawn Alliance",
   description: "Where the Dawn Alliance posts, what it posts there, and how corrections are handled.",
   body: [
     pagehead({
@@ -29,7 +29,11 @@ export default {
         c.handle +
         '</p>\n        <p class="channel__note">' +
         c.note +
-        '</p>\n        <div class="channel__actions">\n          <button class="btn btn--ghost" type="button" data-copy="' +
+        '</p>\n        <div class="channel__actions">\n          <a class="btn btn--ghost" href="' +
+        c.url +
+        '" target="_blank" rel="noopener noreferrer">Open ' +
+        c.name +
+        '</a>\n          <button class="btn btn--ghost" type="button" data-copy="' +
         c.handle +
         '">Copy handle</button>\n        </div>\n      </article>'
     ).join("\n"),
@@ -81,7 +85,7 @@ export default {
     '    <div class="story__copy">',
     '      <p class="eyebrow eyebrow--light"><span class="eyebrow__mark"></span>Run a page?</p>',
     '      <h2 class="story__title">Become a digital ambassador.</h2>',
-    '      <p class="story__text">Regional pages are run by volunteers, not by a agency. If you already run a community page — a market group, a fishing association, a school alumni group — the party will train you and give you the figures, not a script.</p>',
+    '      <p class="story__text">Regional pages are run by volunteers, not by a agency. If you already run a community page, a market group or a fishing association or a school alumni group, the party will train you and give you the figures, not a script.</p>',
     '      <a class="link link--light" href="{{B}}ambassador/">The ambassador programme</a>',
     "    </div>",
     '    <div class="story__panel">',

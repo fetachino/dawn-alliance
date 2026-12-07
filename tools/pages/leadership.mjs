@@ -4,7 +4,7 @@ import { pagehead, prose, quote } from "./_lib.mjs";
 export default {
   out: "leadership/index.html",
   nav: "party",
-  title: "Leadership — Dawn Alliance",
+  title: "Leadership | Dawn Alliance",
   description: "Awa Sélane, leader of the Dawn Alliance and President of the Republic, the national secretariat, and the seven regional chairs.",
   body: [
     pagehead({

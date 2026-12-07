@@ -3,7 +3,7 @@ import { pagehead } from "./_lib.mjs";
 export default {
   out: "contact/index.html",
   nav: "contact",
-  title: "Contact — Dawn Alliance",
+  title: "Contact | Dawn Alliance",
   description: "The Dawn Alliance press office, secretariat and membership desk: address, telephone, email and the contact form.",
   body: [
     pagehead({
@@ -11,7 +11,7 @@ export default {
       label: "Contact",
       title: "Somebody answers.",
       lede: "The secretariat answers within one working day. The press office answers within the hour during a campaign. If neither does, the secretary-general's office has a complaints line, and it is published below.",
-      meta: "Mon–Fri, 09:00–17:00",
+      meta: "Mon-Fri, 09:00-17:00",
     }),
     '<section class="section">',
     '  <div class="shell contact">',
@@ -30,7 +30,7 @@ export default {
     '        <button class="btn btn--solid" type="submit">Send</button>',
     '        <p class="form__note" data-form-note role="status"></p>',
     "      </div>",
-    '      <p class="form__demo">Demonstration site — the form validates your message, then shows what would be sent. Nothing is transmitted or stored.</p>',
+    '      <p class="form__demo">Demonstration site: the form validates your message, then shows what would be sent. Nothing is transmitted or stored.</p>',
     "    </form>",
     '    <aside class="contact__details">',
     '      <div class="contact__block">',

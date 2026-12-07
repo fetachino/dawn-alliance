@@ -1,4 +1,4 @@
-// Dawn Alliance — site behaviour.
+// Dawn Alliance: site behaviour.
 // No dependencies; everything degrades to a readable static page.
 
 (function () {
@@ -174,20 +174,20 @@
     return href.replace(/css\/main\.css$/, "");
   })();
 
-  /* Published answers — every line is a fact printed elsewhere on this site. */
+  /* Published answers: every line is a fact printed elsewhere on this site. */
   var ANSWERS = [
     { keys: ["water", "piped", "villages", "tap"], text: "612 villages are on piped water, up from 94 in 2021, with 128 of them in Kélimane and 26 in the Îles. 1.9 million people now live within 500 metres of a standpipe.", href: "#record", label: "See the record" },
     { keys: ["power", "electricity", "energy", "mwh", "solar", "blackout", "blackouts"], text: "Installed capacity is 1,020 MW, up from 480 MW; 340 MW of it is solar, including the Ndamba solar field. Blackouts are down 78 per cent since 2021.", href: "manifesto/#energy-water", label: "Read the energy chapter" },
-    { keys: ["road", "roads", "highway", "paved"], text: "2,310 km of paved road in 2021, 4,150 km in 2026 — the ministry’s figure, not ours. The Kélimane–Ndamba highway cut the journey from 9 hours to 3 hours 20.", href: "manifesto/#infrastructure", label: "Read the infrastructure chapter" },
+    { keys: ["road", "roads", "highway", "paved"], text: "2,310 km of paved road in 2021, 4,150 km in 2026, the ministry’s figure, not ours. The Kélimane-Ndamba highway cut the journey from 9 hours to 3 hours 20.", href: "manifesto/#infrastructure", label: "Read the infrastructure chapter" },
     { keys: ["clinics", "clinic", "health", "hospital", "mortality"], text: "96 clinics have opened since 2022. Under-five mortality is down 31 per cent and 214,000 mothers are seen by a trained midwife each year.", href: "manifesto/#health", label: "Read the health chapter" },
     { keys: ["jobs", "unemployment", "work", "employment"], text: "118,000 formal jobs have been recorded since 2022. Youth unemployment fell from 38 to 26 per cent, and growth stands at 6.1 per cent.", href: "manifesto/#economy", label: "Read the economy chapter" },
-    { keys: ["promises", "commitments", "manifesto", "delivered", "abandoned"], text: "214 commitments were made. 187 are delivered, 27 are in progress, and none has been abandoned — every missed deadline is published with the name of the ministry that missed it.", href: "manifesto/", label: "Read the manifesto" },
+    { keys: ["promises", "commitments", "manifesto", "delivered", "abandoned"], text: "214 commitments were made. 187 are delivered, 27 are in progress, and none has been abandoned; every missed deadline is published with the name of the ministry that missed it.", href: "manifesto/", label: "Read the manifesto" },
     { keys: ["join", "membership", "member", "fee", "subscribe"], text: "Membership costs 2,000 sana a year. There are 28,400 members, and no one is turned away for the fee: branch treasurers record waivers without a name.", href: "#join", label: "Join the Alliance" },
     { keys: ["branch", "branches", "bureau", "bureaus", "office", "offices", "find"], text: "There are 214 branches and 19 bureaus across the seven regions. Every branch meets on the first Saturday of the month at ten.", href: "engage/", label: "Find your bureau" },
     { keys: ["congress", "event", "events", "meeting", "calendar"], text: "The third party congress is on 12 December 2026 at the Kélimane convention centre. The next nine events are on the events page, and can be added to a calendar.", href: "events/", label: "See the calendar" },
     { keys: ["play due", "founded", "history", "started", "start"], text: "The Dawn Alliance was founded in March 2016 by fourteen organisations, and has been in government since 17 January 2022.", href: "about/", label: "Read our story" },
     { keys: ["ledger", "contract", "contracts", "budget", "spend", "spent"], text: "Every contract above 50 million sana is published within thirty days. The audit of November 2026 is in the newsroom, with the contract numbers attached.", href: "news/2026-audit-published/", label: "Read the audit" },
-    { keys: ["assembly", "mp", "member of parliament", "seats", "parliament"], text: "The Alliance holds 61 of the 91 seats in the National Assembly. With three allied groups — Coastal Union, Rural Accord and the Independent Group of Seven — the government bloc holds 77 seats, a majority of 31 and four short of the two-thirds an amendment needs.", href: "assembly/", label: "See the Assembly" },
+    { keys: ["assembly", "mp", "member of parliament", "seats", "parliament"], text: "The Alliance holds 61 of the 91 seats in the National Assembly. With three allied groups, Coastal Union, Rural Accord and the Independent Group of Seven, the government bloc holds 77 seats, a majority of 31 and four short of the two-thirds an amendment needs.", href: "assembly/", label: "See the Assembly" },
     { keys: ["election", "vote", "voting", "2027"], text: "The next general election is on 14 February 2027. This site is a design demonstration; it registers nobody and asks nobody for a vote.", href: "contact/", label: "Contact the party" },
     { keys: ["app", "card", "phone", "member app"], text: "The member app carries your card, your branch minutes and the record, and works offline. Every member also receives a printed card at the branch.", href: "app/", label: "Open the member app" }
   ];
@@ -235,7 +235,7 @@
 
   /* Nav menus --------------------------------------------------------- */
   // On a pointer device the panel opens on hover and stays open until the
-  // pointer leaves it — or until the button is clicked, which pins it open so
+  // pointer leaves it, or until the button is clicked, which pins it open so
   // that nobody loses the menu on the way to a link.
   var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var toggles = document.querySelectorAll("[data-nav-toggle]");
@@ -287,7 +287,7 @@
     var host = btn.closest(".nav__item");
     // The panel hangs a little below its list item, so the pointer leaves the
     // item on its way down to the links. Close only if, a moment later, it is
-    // not over the item and not over the panel — which is the path to a link.
+    // not over the item and not over the panel, which is the path to a link.
     var stepOut = function () {
       window.setTimeout(function () {
         hovered = false;
@@ -688,7 +688,7 @@
       road: "310 km",
       water: 128,
       share: 21,
-      works: ["Kélimane North water plant", "Riverfront works, phases 1—3", "Port road, 42 km"]
+      works: ["Kélimane North water plant", "Riverfront works, phases 1-3", "Port road, 42 km"]
     },
     ndamba: {
       name: "Ndamba",
@@ -697,7 +697,7 @@
       road: "296 km",
       water: 96,
       share: 18,
-      works: ["Ndamba solar field, 140 MW", "Kélimane—Ndamba highway", "Ndamba logistics park"]
+      works: ["Ndamba solar field, 140 MW", "Kélimane to Ndamba highway", "Ndamba logistics park"]
     },
     bas: {
       name: "Bas-Solanga",

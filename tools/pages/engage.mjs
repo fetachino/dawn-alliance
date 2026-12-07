@@ -1,11 +1,14 @@
 import { BUREAUS } from "../data.mjs";
 import { pagehead } from "./_lib.mjs";
+import { bureauMap } from "./_map.mjs";
 
 const REGIONS = ["Kélimane", "Bas-Solanga", "Haut-Solanga", "Ndamba", "Fouta", "Moriba", "Îles de la Solanga"];
 
-const card = (b) =>
+const card = (b, i) =>
   '        <article class="bureau" data-bureau data-region="' +
   b.region +
+  '" data-pin-ref="' +
+  i +
   '">\n          <div class="bureau__head">\n            <h3 class="bureau__name">' +
   b.name +
   '</h3>\n            <span class="bureau__region">' +
@@ -25,7 +28,7 @@ const card = (b) =>
 export default {
   out: "engage/index.html",
   nav: "take-part",
-  title: "Find a bureau — Dawn Alliance",
+  title: "Find a bureau | Dawn Alliance",
   description: "Nineteen Dawn Alliance bureaus across the seven regions: addresses, opening hours and telephone numbers, plus the feedback form.",
   body: [
     pagehead({
@@ -41,15 +44,17 @@ export default {
     '      <div class="finder__bar">',
     '        <label class="finder__label" for="region">Choose a region</label>',
     '        <select class="finder__select" id="region" data-finder-select>',
-    '          <option value="all">All regions — 19 bureaus</option>',
+    '          <option value="all">All regions, 19 bureaus</option>',
     REGIONS.map(
-      (r) => '          <option value="' + r + '">' + r + " — " + BUREAUS.filter((b) => b.region === r).length + " bureaus</option>"
+      (r) => '          <option value="' + r + '">' + r + ": " + BUREAUS.filter((b) => b.region === r).length + " bureaus</option>"
     ).join("\n"),
     "        </select>",
+    '        <button class="finder__near" type="button" data-finder-near>Find near me</button>',
     '        <p class="finder__count" role="status" data-finder-count>19 bureaus</p>',
     "      </div>",
+    bureauMap(BUREAUS),
     '      <div class="bureaus" data-finder-list>',
-    BUREAUS.map(card).join("\n"),
+    BUREAUS.map((b, i) => card(b, i)).join("\n"),
     "      </div>",
     '      <p class="finder__empty" data-finder-empty hidden>No bureau in that region yet. Call the national secretariat and we will tell you the nearest branch meeting.</p>',
     "    </div>",
@@ -60,7 +65,7 @@ export default {
     '    <div class="split__text">',
     '      <p class="eyebrow"><span class="eyebrow__mark"></span>What happens at a bureau</p>',
     '      <h2 class="section__title">Three things, and none of them is a sales pitch.</h2>',
-    "      <p><strong>Casework.</strong> If the state owes you something — a pension, a land title, a clinic referral — the bureau takes the details and follows it up. It keeps a reference number and tells you who is handling it.</p>",
+    "      <p><strong>Casework.</strong> If the state owes you something, a pension or a land title or a clinic referral, the bureau takes the details and follows it up. It keeps a reference number and tells you who is handling it.</p>",
     "      <p><strong>Membership.</strong> Join, pay, transfer branch, or resign. The fee is 2,000 sana a year and nobody is turned away for it; the branch treasurer records waivers without a name.</p>",
     "      <p><strong>Meetings.</strong> Every branch meets on the first Saturday of the month at ten. The agenda is posted on the door and in the member app three days before.</p>",
     "    </div>",
@@ -104,7 +109,7 @@ export default {
     '    <div class="story__copy">',
     '      <p class="eyebrow eyebrow--light"><span class="eyebrow__mark"></span>Membership</p>',
     '      <h2 class="story__title">Two thousand sana, or nothing at all.</h2>',
-    '      <p class="story__text">The subscription is 2,000 sana a year, paid at the branch. If you cannot pay it, the treasurer records a waiver and you are a member on the same terms as everyone else — including the right to vote at the branch meeting.</p>',
+    '      <p class="story__text">The subscription is 2,000 sana a year, paid at the branch. If you cannot pay it, the treasurer records a waiver and you are a member on the same terms as everyone else, including the right to vote at the branch meeting.</p>',
     '      <a class="link link--light" href="{{B}}#join">Join at your branch</a>',
     "    </div>",
     '    <div class="story__panel">',
@@ -112,7 +117,7 @@ export default {
     "        <div><dt>National secretariat</dt><dd>14 Riverside Avenue, Kélimane</dd></div>",
     "        <div><dt>Telephone</dt><dd>+232 20 000 000</dd></div>",
     "        <div><dt>Email</dt><dd>secretariat@dawnalliance.sl</dd></div>",
-    "        <div><dt>Hours</dt><dd>Mon–Fri, 09:00–17:00</dd></div>",
+    "        <div><dt>Hours</dt><dd>Mon-Fri, 09:00-17:00</dd></div>",
     "      </dl>",
     "    </div>",
     "  </div>",

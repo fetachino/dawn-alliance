@@ -1,7 +1,7 @@
 export default {
   out: "404.html",
   nav: "404",
-  title: "Page not found — Dawn Alliance",
+  title: "Page not found | Dawn Alliance",
   description: "That page is not here. Try the record, the newsroom or the search.",
   body: [
     '<section class="section notfound">',

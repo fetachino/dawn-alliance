@@ -1,5 +1,5 @@
 /**
- * Dawn Alliance — font fetch.
+ * Dawn Alliance: font fetch.
  *
  * Pulls the latin subsets Google serves for Archivo (variable width + weight)
  * and Instrument Serif, then writes them next to this project. Both families

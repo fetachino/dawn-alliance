@@ -137,6 +137,13 @@
     + p { margin-top: 1.15rem; }
   }
 
+  &__side {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+    @include mq(lg) { position: sticky; top: 6rem; }
+  }
+
   &__facts { padding-top: 0.2rem; }
 
   &__note {
@@ -1276,6 +1283,115 @@
     font-size: 0.95rem;
     color: $muted;
   }
+
+  // The "find near me" button borrows the location the browser offers, and only
+  // when it is pressed; nothing is requested on load.
+  &__near {
+    padding: 0.62rem 1rem;
+    border: 1px solid $ink;
+    background: $ink;
+    color: $paper;
+    font: inherit;
+    font-size: 0.66rem;
+    font-weight: 600;
+    @include uppercase(0.12em);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover { background: $red; border-color: $red; }
+    &[disabled] { opacity: 0.5; cursor: progress; }
+  }
+
+  &__map {
+    position: relative;
+    margin-top: 1.5rem;
+    border: 1px solid $line;
+    background: $sand;
+    overflow: hidden;
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__sea { fill: $sand; }
+  &__land { fill: rgba(10, 134, 172, 0.1); stroke: $blue; stroke-width: 3; }
+  &__capital { fill: $ink; }
+
+  &__capital-label,
+  &__island-label {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 600;
+    fill: $ink;
+    text-anchor: middle;
+  }
+
+  &__island-label { font-size: 10px; fill: $muted; @include uppercase(0.16em); letter-spacing: 0.16em; }
+
+  &__region-label {
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: 600;
+    @include uppercase(0.18em);
+    letter-spacing: 0.18em;
+    fill: rgba(91, 110, 119, 0.9);
+    text-anchor: middle;
+  }
+
+  &__pin {
+    cursor: pointer;
+
+    &-halo {
+      fill: transparent;
+      stroke: $red;
+      stroke-width: 2;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    &-dot {
+      fill: $red;
+      stroke: $white;
+      stroke-width: 2.5;
+      transition: fill 0.2s ease;
+    }
+
+    &:hover &-dot { fill: $ink; }
+    &.is-active &-halo { opacity: 1; }
+    &.is-active &-dot { fill: $ink; }
+    &.is-dim &-dot { fill: rgba(7, 19, 28, 0.3); }
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid $line;
+    background: $paper;
+    font-size: 0.56rem;
+    font-weight: 600;
+    @include uppercase(0.14em);
+    color: $muted;
+  }
+
+  &__legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $red;
+  }
+
+  &__legend-ring {
+    width: 12px;
+    height: 12px;
+    border: 2px solid $red;
+    border-radius: 50%;
+    margin-left: auto;
+  }
 }
 
 .bureaus {
@@ -1441,6 +1557,7 @@
 
 .form--dark {
   background: transparent;
+  border: 0;
   padding: 0;
 
   .field__label { color: rgba(247, 244, 236, 0.55); }
@@ -1494,6 +1611,13 @@
   &__copy p { color: rgba(247, 244, 236, 0.72); }
   &__note { color: rgba(247, 244, 236, 0.45); }
   .section__title { color: $paper; }
+
+  // On ink the form is drawn field by field, so the paper panel goes away.
+  .form {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
 }
 
 // Contact ---------------------------------------------------------------

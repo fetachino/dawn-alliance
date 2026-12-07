@@ -9,7 +9,7 @@ export default sorted.map((post, i) => {
     out: "news/" + post.slug + "/index.html",
     nav: "news",
     type: "article",
-    title: post.title + " — Dawn Alliance",
+    title: post.title + " | Dawn Alliance",
     description: post.lede,
     body: [
       pagehead({

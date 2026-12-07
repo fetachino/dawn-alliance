@@ -1,4 +1,4 @@
-import { pagehead, prose, quote } from "./_lib.mjs";
+import { pagehead, prose, quote, emblemCard } from "./_lib.mjs";
 
 const TIMELINE = [
   {
@@ -64,7 +64,7 @@ const VALUES = [
 export default {
   out: "about/index.html",
   nav: "party",
-  title: "Our story — Dawn Alliance",
+  title: "Our story | Dawn Alliance",
   description: "Founded in March 2016 by fourteen civic organisations, the Dawn Alliance took 54.3 per cent of the vote in 2021. The story, the values and the way the party is run.",
   body: [
     pagehead({
@@ -80,11 +80,12 @@ export default {
     prose([
       "In 2015 the water committees of Kélimane had been writing to the national utility for eleven years. They had the receipts, the petitions and the minutes. They had never had a reply. That winter, a group of them met the teachers' unions, the market women's associations and a fishermen's cooperative from the coast, and agreed that the problem was not the utility. It was that no party had ever made the utility answer.",
       "The Alliance was founded in March 2016 as a coalition of those fourteen organisations, not as a vehicle for a candidate. Its constitution gives the branches the right to nominate the leader and the congress the right to remove one. In ten years it has held three leadership elections and lost none of them to a walkout.",
-      "The party won in 2021 on a manifesto written from 41,000 submissions collected in 214 constituency meetings. It has spent the years since trying to keep the promises in the order they were made — water, power, roads, clinics, schools, jobs — and publishing the ones it could not keep.",
+      "The party won in 2021 on a manifesto written from 41,000 submissions collected in 214 constituency meetings. It has spent the years since trying to keep the promises in the order they were made: water, power, roads, clinics, schools, jobs. It has also published the ones it could not keep.",
     ]),
     '    </div>',
-    '    <aside class="about__facts" data-reveal>',
-    '      <dl class="facts">',
+    '    <div class="about__side">',
+    emblemCard({ label: "The party" }),
+    '      <dl class="facts about__facts" data-reveal>',
     '        <div><dt>Founded</dt><dd>March 2016, Kélimane</dd></div>',
     '        <div><dt>Founding organisations</dt><dd>14</dd></div>',
     '        <div><dt>Branches</dt><dd>214</dd></div>',
@@ -93,7 +94,7 @@ export default {
     '        <div><dt>In government</dt><dd>Since 17 January 2022</dd></div>',
     "      </dl>",
     '      <p class="about__note">The Alliance does not use an abbreviation. It is the Dawn Alliance, in full, on every ballot paper.</p>',
-    "    </aside>",
+    "    </div>",
     "  </div>",
     "</section>",
     '<section class="section section--sand" id="timeline">',
@@ -143,7 +144,7 @@ export default {
     '      <p class="eyebrow eyebrow--light"><span class="eyebrow__mark"></span>How it is run</p>',
     '      <h2 class="story__title">The congress decides. The secretariat answers.</h2>',
     "      <p class=\"story__text\">The congress meets every three years and is the party's final authority. It elects the secretary-general and the national secretariat, approves the accounts, and adopts the programme. Between congresses the secretariat meets fortnightly and publishes its minutes to the branches.",
-    "      <p class=\"story__text\">Each of the 214 branches meets on the first Saturday of the month, elects its own committee, and sends two delegates to the regional assembly — one of whom must be a woman. Regional chairs sit on the national council with the secretariat and the wings.",
+    "      <p class=\"story__text\">Each of the 214 branches meets on the first Saturday of the month, elects its own committee, and sends two delegates to the regional assembly, one of whom must be a woman. Regional chairs sit on the national council with the secretariat and the wings.",
     '      <a class="link link--light" href="{{B}}leadership/">Meet the people who run it</a>',
     "    </div>",
     '    <div class="story__panel">',

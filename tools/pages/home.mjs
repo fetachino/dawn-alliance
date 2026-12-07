@@ -1,17 +1,57 @@
 // The home page. Sections keep their original anchors (#record, #regions, …),
 // because the navigation links back into them from every other page.
 
+import { ALLIES, NINE_POINTS, SPEECH, SOCIAL_POSTS, MOTTO } from "../data.mjs";
+
+// The coalition, as a moving strip of badges: the party (61 seats), the three
+// allied groups (16 between them), then the party again so the strip cycles.
+const chip = (name, seats, { self = false, mark = "" } = {}) =>
+  '<li class="coalition-chip' + (self ? " coalition-chip--self" : "") + '">' +
+  '<span class="coalition-chip__mark" aria-hidden="true">' + (mark || name.charAt(0)) + "</span>" +
+  '<span class="coalition-chip__name">' + name + "<small>" + seats + (seats === 1 ? " seat" : " seats") + "</small></span>" +
+  "</li>";
+
+const point = (p) =>
+  '          <li class="plan__point"><span class="plan__n">' +
+  p.n +
+  '</span><div class="plan__body"><h3 class="plan__name">' +
+  p.title +
+  '</h3><p class="plan__promise">' +
+  p.promise +
+  '</p><p class="plan__first"><b>First into the budget</b>' +
+  p.first +
+  "</p></div></li>";
+
+const NINE_POINTS_HTML = NINE_POINTS.map(point).join("\n");
+const CHANNEL_NAME = { facebook: "Facebook", x: "X", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+
+const post = (p) =>
+  '          <article class="post post--' + p.channel + '">' +
+  '<p class="post__head"><span class="post__channel">' + p.kind + " · " + CHANNEL_NAME[p.channel] + '</span><span class="post__when">' + p.hours + 'h</span></p>' +
+  '<p class="post__text">' + p.text + "</p>" +
+  '<p class="post__meta">' + p.meta + "</p>" +
+  "</article>";
+
+const POSTS_HTML = SOCIAL_POSTS.map(post).join("\n");
+
+const SPEECH_HTML = SPEECH.paras.map((x) => "            <p>" + x.text + "</p>").join("\n");
+
+const COALITION_CHIPS = [
+  chip("Dawn Alliance", 61, { self: true, mark: "DA" }),
+  ...ALLIES.map((a) => chip(a.name, a.seats)),
+].join("");
+
 export default {
   out: "index.html",
   nav: "home",
-  title: "Dawn Alliance — The work continues",
-  description: "The Dawn Alliance is the governing party of the Republic of Solanga. Five years of record: water, power, roads, clinics, schools and jobs — region by region.",
+  title: "Dawn Alliance | " + MOTTO,
+  description: "The Dawn Alliance is the governing party of the Republic of Solanga. Five years of record: water, power, roads, clinics, schools and jobs, region by region.",
   body: `    <section class="hero" id="top">
       <div class="shell hero__grid">
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>In government since January 2022</p>
-          <h1 class="hero__title">The work<br>continues.</h1>
-          <p class="hero__lede">Five years ago we promised a Solanga that works. Since then: water in 612 villages, 1,840 kilometres of new road, and 118,000 people with a pay slip.</p>
+          <h1 class="hero__title">Peace.<br>Progress.<br>Unity.</h1>
+          <p class="hero__lede">Three words we are content to be judged by. Five years ago we promised a Solanga that works: since then, water in 612 villages, 1,840 kilometres of new road, and 118,000 people with a pay slip.</p>
           <div class="hero__actions">
             <a class="btn btn--solid" href="#record">Read the record</a>
             <a class="btn btn--ghost" href="#policy">The next five years</a>
@@ -21,13 +61,32 @@ export default {
         <figure class="hero__figure">
           <div class="hero__art">
             <img src="assets/portrait.svg" alt="Illustrated profile portrait of Awa Sélane, wearing a cream headwrap and a dark high-collared tunic." width="640" height="800">
-            <span class="hero__stamp">2022<span>—</span>2026</span>
+            <span class="hero__stamp">2022<span>-</span>2026</span>
           </div>
           <figcaption class="hero__caption">
             <span class="hero__name">Awa Sélane</span>
             <span class="hero__role">Party Leader · President of the Republic</span>
           </figcaption>
+          <div class="hero__party">
+            <img src="assets/emblem.svg" alt="" width="96" height="101" aria-hidden="true">
+            <p class="hero__word"><span>Dawn</span> <span>Alliance</span></p>
+            <p class="hero__motto">“${MOTTO}”</p>
+          </div>
         </figure>
+      </div>
+
+      <div class="coalition-strip">
+        <p class="coalition-strip__label">Coalition</p>
+        <div class="coalition-strip__rail">
+          <div class="coalition-strip__track">
+            <ul class="coalition-strip__set">
+              ${COALITION_CHIPS}
+            </ul>
+            <ul class="coalition-strip__set" aria-hidden="true">
+              ${COALITION_CHIPS}
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="shell rail">
@@ -50,10 +109,10 @@ export default {
     <section class="section record" id="record">
       <div class="shell">
         <div class="record__intro">
-          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Our record · 2022—2026</p>
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Our record · 2022-2026</p>
           <h2 class="display">A promise<br>is a schedule.</h2>
           <div class="record__body">
-            <p>When we published our manifesto in 2021, we published a timetable with it: 214 commitments, each with a date, a ministry and a line in the budget. This page is the audit — what was built, what was late, and what is still owed.</p>
+            <p>When we published our manifesto in 2021, we published a timetable with it: 214 commitments, each with a date, a ministry and a line in the budget. This page is the audit: what was built, what was late, and what is still owed.</p>
             <p>We are not asking to be believed. We are asking to be checked.</p>
           </div>
         </div>
@@ -70,6 +129,58 @@ export default {
       </div>
     </section>
 
+    <section class="section section--tight" id="plan">
+      <div class="shell">
+        <div class="plan__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Nine points · 2027-2031</p>
+          <h2 class="display">Nine points,<br>one direction.</h2>
+          <p class="section__note">Nine chapters, 81 new commitments, each with a date, a ministry and a line in the budget. Where the money is not yet voted, the plan says so.</p>
+        </div>
+        <ol class="plan__grid" data-reveal>
+          ${NINE_POINTS_HTML}
+        </ol>
+        <div class="posts__foot">
+          <a class="btn btn--solid" href="{{B}}manifesto/">Read the full manifesto</a>
+          <a class="btn btn--ghost" href="{{B}}manifesto/#chapters">The nine chapters</a>
+          <span>Adopted by congress, 12 December 2026 · 78 of 81 commitments costed</span>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="posts">
+      <div class="shell">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>On the channels</p>
+            <h2 class="display">The same figures,<br>everywhere.</h2>
+          </div>
+          <a class="link" href="{{B}}social/">Every channel and where to follow</a>
+        </header>
+        <div class="posts" data-reveal>
+          ${POSTS_HTML}
+          <div class="posts__join">
+            <p class="posts__join--label">The channels</p>
+            <p class="posts__join--text">Five accounts, the same figures on each, and a press office that answers by telephone before it answers by post.</p>
+            <a class="posts__join--link" href="{{B}}social/">Follow the party</a>
+          </div>
+        </div>
+        <p class="source">Illustrative posts, kept in the party’s own order: statement, correction, photograph, explainer, speech. The accounts are fictional and nothing here is published to any platform.</p>
+      </div>
+    </section>
+
+    <section class="section section--sand" id="speech">
+      <div class="shell">
+        <div class="speech">
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>The leader’s speech</p>
+          <h2 class="section__title">Eighteen minutes, and the questions after them.</h2>
+          <p class="speech__meta"><span>${SPEECH.place}</span><span>${SPEECH.date}</span><span>${SPEECH.minutes} minutes, read</span></p>
+          <div class="speech__text">
+            ${SPEECH_HTML}
+          </div>
+          <p class="speech__pull">“${SPEECH.pull}”</p>
+          <p class="speech__foot">Awa Sélane, leader of the Dawn Alliance, to the third ordinary congress. There is also <a href="{{B}}news/general-assembly-speech/">a statement from the press office</a>.</p>
+        </div>
+      </div>
+    </section>
 <section class="section works" id="works">
       <div class="shell">
         <header class="section__head">
@@ -80,7 +191,7 @@ export default {
         <ol class="works__grid">
           <li class="work"><span class="work__index">01</span><h3 class="work__title">Water</h3><p class="work__num">612<small>villages</small></p><p class="work__text">Piped water reached 612 villages, from 94 in 2021. The Kélimane North plant alone serves 340,000 people, and 1.9 million now live within 500 metres of a standpipe.</p><p class="work__where">Kélimane · Bas-Solanga · Haut-Solanga</p></li>
           <li class="work"><span class="work__index">02</span><h3 class="work__title">Power</h3><p class="work__num">340<small>MW of solar</small></p><p class="work__text">Three solar fields and the Fouta hydro station added 540 MW to a grid that had 480. Blackouts are down 78%, and 79% of households are connected, up from 61%.</p><p class="work__where">Ndamba · Fouta · Îles</p></li>
-          <li class="work"><span class="work__index">03</span><h3 class="work__title">Roads</h3><p class="work__num">1,840<small>kilometres</small></p><p class="work__text">The Kélimane–Ndamba highway cut a nine-hour drive to three hours twenty. 1,840 kilometres of road were built or resurfaced — 310 of them in the capital region alone.</p><p class="work__where">All seven regions</p></li>
+          <li class="work"><span class="work__index">03</span><h3 class="work__title">Roads</h3><p class="work__num">1,840<small>kilometres</small></p><p class="work__text">The Kélimane-Ndamba highway cut a nine-hour drive to three hours twenty. 1,840 kilometres of road were built or resurfaced, 310 of them in the capital region alone.</p><p class="work__where">All seven regions</p></li>
           <li class="work"><span class="work__index">04</span><h3 class="work__title">Health</h3><p class="work__num">96<small>clinics</small></p><p class="work__text">Ninety-six clinics built or rebuilt, and free maternal care now covers 214,000 mothers a year. Under-five mortality is down 31% since 2021.</p><p class="work__where">Haut-Solanga · Moriba · Îles</p></li>
           <li class="work"><span class="work__index">05</span><h3 class="work__title">Schools</h3><p class="work__num">1,200<small>classrooms</small></p><p class="work__text">1,200 classrooms and 4,600 teachers hired. School meals now run in every primary school in the seven regions, and girls’ secondary enrolment is at 94%.</p><p class="work__where">Bas-Solanga · Fouta · Moriba</p></li>
           <li class="work"><span class="work__index">06</span><h3 class="work__title">Jobs</h3><p class="work__num">118,000<small>formal jobs</small></p><p class="work__text">One hundred and eighteen thousand formal jobs, most in agro-processing, the ports and solar maintenance. Youth unemployment fell from 38% to 26%.</p><p class="work__where">Kélimane · Ndamba · Bas-Solanga</p></li>
@@ -91,14 +202,14 @@ export default {
     <section class="section ledger" id="ledger">
       <div class="shell">
         <header class="section__head section__head--light">
-          <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>The ledger · 2022—2026</p>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>The ledger · 2022-2026</p>
           <h2 class="display">Where the money went.</h2>
           <p class="section__note">The 2026 audit runs to 214 pages. Every line of it is published, including the fourteen commitments we have not finished.</p>
         </header>
 
         <div class="ledger__grid">
           <figure class="panel">
-            <figcaption class="panel__title">Budget execution by sector<small>Share of the 2022—2026 capital and recurrent budget</small></figcaption>
+            <figcaption class="panel__title">Budget execution by sector<small>Share of the 2022-2026 capital and recurrent budget</small></figcaption>
             <div class="stack" role="img" aria-label="Budget shares: education 24 percent, infrastructure 21, health 19, agriculture 12, energy 11, security 8, other 5.">
               <span class="stack__seg" style="--w:24;--c:var(--c-edu)"><b></b></span>
               <span class="stack__seg" style="--w:21;--c:var(--c-inf)"><b></b></span>
@@ -120,7 +231,7 @@ export default {
           </figure>
 
           <figure class="panel">
-            <figcaption class="panel__title">Formal jobs added, by year<small>Thousands of registered positions, 2022—2026</small></figcaption>
+            <figcaption class="panel__title">Formal jobs added, by year<small>Thousands of registered positions, 2022-2026</small></figcaption>
             <div class="bars" role="img" aria-label="Formal jobs added per year, in thousands: 2022: 9, 2023: 18, 2024: 25, 2025: 34, 2026: 32.">
               <div class="bars__col" style="--h:23"><span class="bars__val">9</span><span class="bars__bar"></span><span class="bars__year">2022</span></div>
               <div class="bars__col" style="--h:46"><span class="bars__val">18</span><span class="bars__bar"></span><span class="bars__year">2023</span></div>
@@ -131,7 +242,7 @@ export default {
             <p class="panel__foot">2026 is a part-year figure, to 30 November.</p>
           </figure>
         </div>
-        <p class="source source--light">Source: Ministry of Finance, budget execution reports 2022—2026; Solanga Bureau of Statistics, labour force survey, November 2026.</p>
+        <p class="source source--light">Source: Ministry of Finance, budget execution reports 2022-2026; Solanga Bureau of Statistics, labour force survey, November 2026.</p>
       </div>
     </section>
 
@@ -147,7 +258,7 @@ export default {
           <div class="map__frame">
 <svg class="map" viewBox="0 0 400 520" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">The Republic of Solanga, by region</title>
-  <desc id="map-desc">A stylised map of Solanga divided into six regions — Haut-Solanga, Fouta, Kélimane, Ndamba, Bas-Solanga and Moriba — plus the offshore Îles de la Solanga. The selected region is highlighted.</desc>
+  <desc id="map-desc">A stylised map of Solanga divided into six regions (Haut-Solanga, Fouta, Kélimane, Ndamba, Bas-Solanga and Moriba) plus the offshore Îles de la Solanga. The selected region is highlighted.</desc>
   <g class="map__region" data-region="haut"><path d="M208.0,172.8 L144.4,32.9 L170.0,36.0 L214.0,24.0 L262.0,30.0 L300.0,18.0 L340.0,40.0 L356.0,66.0 L352.0,104.0 L366.0,140.0 L364.6,144.9 Z"/><text x="268" y="82">Haut-Solanga</text></g>
   <g class="map__region" data-region="fouta"><path d="M70.0,42.0 L120.0,30.0 L144.4,32.9 L208.0,172.8 L191.4,203.2 L69.1,213.6 L66.0,206.0 L82.0,172.0 L68.0,138.0 L84.0,106.0 L72.0,74.0 Z"/><text x="104" y="152">Fouta</text></g>
   <g class="map__region" data-region="ndamba"><path d="M220.1,326.2 L217.6,324.3 L191.4,203.2 L208.0,172.8 L364.6,144.9 L356.0,176.0 L370.0,210.0 L358.0,248.0 L370.0,282.0 L363.3,304.7 Z"/><text x="300" y="230">Ndamba</text></g>
@@ -196,7 +307,7 @@ export default {
         <div class="story__copy">
           <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>The party · founded 2016</p>
           <h2 class="display">Fourteen organisations,<br>one alliance.</h2>
-          <p class="story__lede">In March 2016, fourteen organisations — teachers’ unions, fisherfolk cooperatives, market women’s associations, diaspora circles, two student movements — met in a hall on Riverside Avenue in Kélimane.</p>
+          <p class="story__lede">In March 2016, fourteen organisations, among them teachers’ unions, fisherfolk cooperatives, market women’s associations, diaspora circles and two student movements, met in a hall on Riverside Avenue in Kélimane.</p>
           <p>They agreed on three things: water, work, and the truth about both. The alliance they formed has been in government since January 2022.</p>
           <p>We are a party of schedules. We publish what we intend to do and the date we intend to do it, then we publish what happened. Where we are late, we say so.</p>
         </div>
@@ -251,7 +362,7 @@ export default {
       <div class="shell">
         <header class="section__head">
           <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>The next five years</p>
-          <h2 class="display">Six commitments<br>for 2027—2031.</h2>
+          <h2 class="display">Six commitments<br>for 2027-2031.</h2>
           <p class="section__note">Each one carries a date, a ministry and a budget line. The full programme is 96 pages; the summary is below.</p>
         </header>
         <ol class="pledges">
@@ -287,12 +398,12 @@ export default {
         <div class="join__copy">
           <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>Join the Alliance</p>
           <h2 class="display">Every branch meets on the first Saturday.</h2>
-          <p class="join__lede">Bring a neighbour. Membership is 2,000 sana a year, or nothing if that is what you can afford — the rule is that nobody is turned away for the fee.</p>
+          <p class="join__lede">Bring a neighbour. Membership is 2,000 sana a year, or nothing if that is what you can afford. The rule is that nobody is turned away for the fee.</p>
           <div class="join__office">
             <p class="join__label">National Secretariat</p>
             <p>14 Riverside Avenue<br>Kélimane 1042<br>Republic of Solanga</p>
             <p><a href="tel:+2320000000">+232 20 000 000</a><br><a href="mailto:office@dawnalliance.sl">office@dawnalliance.sl</a></p>
-            <p class="join__hours">Open Monday to Friday, 9.00—17.00</p>
+            <p class="join__hours">Open Monday to Friday, 9.00-17.00</p>
           </div>
           <div class="join__next">
             <p class="join__label">What happens next</p>

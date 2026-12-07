@@ -4,7 +4,7 @@ import { pagehead, prose, fmtDate } from "./_lib.mjs";
 export default EVENTS.map((e) => ({
   out: "events/" + e.slug + "/index.html",
   nav: "events",
-  title: e.title + " — Dawn Alliance",
+  title: e.title + " | Dawn Alliance",
   description: e.place + ", " + fmtDate(e.date) + ". " + e.kind + " of the Dawn Alliance.",
   body: [
     pagehead({

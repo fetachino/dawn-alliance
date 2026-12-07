@@ -15,10 +15,10 @@ LOCATION:Congress Hall\, Kélimane\, Kélimane
 CATEGORIES:Congress
 URL:https://fetachino.github.io/dawn-alliance/events/third-congress/
 DESCRIPTION:Delegates from all 214 branches meet to receive the secretary-g
- eneral's report\, approve the accounts\, and adopt the 2027–2031 program
- me. Registration from 08:00. Each branch sends two delegates\, one of whom
-  must be a woman. The morning session is open to accredited press\; the af
- ternoon session on the programme is streamed.
+ eneral's report\, approve the accounts\, and adopt the 2027-2031 programme
+ . Registration from 08:00. Each branch sends two delegates\, one of whom m
+ ust be a woman. The morning session is open to accredited press\; the afte
+ rnoon session on the programme is streamed.
 END:VEVENT
 BEGIN:VEVENT
 UID:bas-solanga-assembly@dawnalliance.sl
@@ -39,7 +39,7 @@ UID:manifesto-launch@dawnalliance.sl
 DTSTAMP:20261120T120000Z
 DTSTART;TZID=Africa/Banjul:20270109T170000
 DURATION:PT2H
-SUMMARY:Launch of the 2027–2031 programme
+SUMMARY:Launch of the 2027-2031 programme
 LOCATION:Riverside square\, Kélimane\, Kélimane
 CATEGORIES:Launch
 URL:https://fetachino.github.io/dawn-alliance/events/manifesto-launch/

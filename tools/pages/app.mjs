@@ -3,7 +3,7 @@ import { pagehead } from "./_lib.mjs";
 export default {
   out: "app/index.html",
   nav: "take-part",
-  title: "Member app — Dawn Alliance",
+  title: "Member app | Dawn Alliance",
   description: "The Dawn Alliance member app: your card, your branch, the minutes of the last meeting and the record, in your pocket.",
   body: [
     pagehead({
@@ -74,7 +74,7 @@ export default {
     '    <div class="rules">',
     '      <div class="rule"><span class="rule__n">01</span><h3>Ask for your vote</h3><p>It shows the record and the calendar. It does not ask you to sign, share or canvass.</p></div>',
     '      <div class="rule"><span class="rule__n">02</span><h3>Sell your data</h3><p>The register is held by the party and audited by the treasurer. It is not shared with any ministry or vendor.</p></div>',
-    '      <div class="rule"><span class="rule__n">03</span><h3>Message you at night</h3><p>Notifications are limited to 08:00–21:00, and only for your branch or a meeting you registered for.</p></div>',
+    '      <div class="rule"><span class="rule__n">03</span><h3>Message you at night</h3><p>Notifications are limited to 08:00-21:00, and only for your branch or a meeting you registered for.</p></div>',
     "    </div>",
     "  </div>",
     "</section>",

@@ -27,7 +27,7 @@ const card = (p, extra = "") =>
 export default {
   out: "news/index.html",
   nav: "news",
-  title: "Newsroom — Dawn Alliance",
+  title: "Newsroom | Dawn Alliance",
   description: "Statements, records, notices and speeches from the Dawn Alliance press office, and the 2026 audit.",
   body: [
     pagehead({

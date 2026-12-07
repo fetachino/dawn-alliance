@@ -51,7 +51,7 @@ const WINGS = [
 export default {
   out: "wings/index.html",
   nav: "party",
-  title: "The wings — Dawn Alliance",
+  title: "The wings | Dawn Alliance",
   description: "The women's, youth and students' wings of the Dawn Alliance: 24,400 members, branch committees in all 214 branches, and the programmes they run.",
   body: [
     pagehead({
@@ -92,7 +92,7 @@ export default {
     '    <div class="section__head" data-reveal>',
     '      <p class="eyebrow"><span class="eyebrow__mark"></span>Joining a wing</p>',
     '      <h2 class="section__title">You join a branch. The wing is where you work.</h2>',
-    '      <p class="section__lede">Membership is held at branch level. Any member may join a wing at no extra cost, and may belong to more than one if their work crosses them — a student who trades, a trader who teaches.</p>',
+    '      <p class="section__lede">Membership is held at branch level. Any member may join a wing at no extra cost, and may belong to more than one if their work crosses them: a student who trades, a trader who teaches.</p>',
     "    </div>",
     '    <div class="split">',
     '      <div class="split__text">',

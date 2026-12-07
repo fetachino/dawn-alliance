@@ -1,4 +1,4 @@
-// Static site builder — no dependencies, no framework.
+// Static site builder: no dependencies, no framework.
 //
 // Every page is a module in tools/pages that exports { out, title, description,
 // nav, body }. This script wraps the body in the shared head, masthead and
@@ -9,7 +9,8 @@
 //   node tools/build.mjs
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { EVENTS } from "./data.mjs";
+import { EVENTS, CHANNELS, MOTTO } from "./data.mjs";
+import { qrSvg } from "./qr.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -136,7 +137,7 @@ function chrome(page, base) {
     '  <div class="utility">',
     '    <div class="shell utility__inner">',
     '      <p class="utility__place"><span class="utility__dot" aria-hidden="true"></span>Republic of Solanga</p>',
-    '      <p class="utility__date">General election · 14 February 2027</p>',
+    '      <p class="utility__date">General elections · 14 February 2027</p>',
     '      <p class="utility__links">',
     '        <button class="utility__search" type="button" data-search-open aria-haspopup="dialog"><span class="utility__glass" aria-hidden="true"></span>Search</button>',
     '        <a href="' + base + '#news">Press office</a>',
@@ -148,7 +149,7 @@ function chrome(page, base) {
     "",
     '  <header class="masthead" data-masthead>',
     '    <div class="shell masthead__inner">',
-    '      <a class="brand" href="' + base + '" aria-label="Dawn Alliance — home">',
+    '      <a class="brand" href="' + base + '" aria-label="Dawn Alliance, home">',
     '        <img class="brand__mark" src="' + base + 'assets/emblem.svg" alt="" width="52" height="55">',
     '        <span class="brand__type"><span class="brand__a">Dawn</span>&nbsp;<span class="brand__b">Alliance</span></span>',
     "      </a>",
@@ -182,11 +183,10 @@ function footer(base) {
     '        <p class="footer__word"><span>Dawn</span> <span>Alliance</span></p>',
     '        <p class="footer__place">Republic of Solanga</p>',
     '        <ul class="footer__social">',
-    '          <li><a href="' + base + 'social/#facebook" aria-label="Dawn Alliance on Facebook">Facebook</a></li>',
-    '          <li><a href="' + base + 'social/#x" aria-label="Dawn Alliance on X">X</a></li>',
-    '          <li><a href="' + base + 'social/#instagram" aria-label="Dawn Alliance on Instagram">Instagram</a></li>',
-    '          <li><a href="' + base + 'social/#tiktok" aria-label="Dawn Alliance on TikTok">TikTok</a></li>',
-    '          <li><a href="' + base + 'social/#youtube" aria-label="Dawn Alliance on YouTube">YouTube</a></li>',
+    ...CHANNELS.map(
+      (c) =>
+        '          <li><a href="' + c.url + '" target="_blank" rel="noopener noreferrer" aria-label="Dawn Alliance on ' + esc(c.name) + '">' + esc(c.name) + "</a></li>"
+    ),
     "        </ul>",
     "      </div>",
     '      <nav class="footer__nav" aria-label="Footer">',
@@ -228,7 +228,7 @@ function footer(base) {
     '      <input class="search__input" id="q" type="search" name="q" placeholder="Water, Kélimane, manifesto, bursary…" autocomplete="off" data-search-input>',
     "    </form>",
     '    <div class="search__results" data-search-results><p class="search__hint">Type a word. Results come from every page of this site.</p></div>',
-    '    <button class="search__close" type="button" data-search-close aria-label="Close search">Close</button>',
+    '    <button class="search__close" type="button" data-search-close aria-label="Close search"><span>Close</span></button>',
     "  </dialog>",
     "",
     '  <aside class="ask" data-ask hidden aria-label="Ask the record">',

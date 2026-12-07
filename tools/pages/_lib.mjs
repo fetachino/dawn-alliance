@@ -1,5 +1,7 @@
 // Small rendering helpers shared by the page templates.
 
+import { MOTTO } from "../data.mjs";
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -70,3 +72,13 @@ export const sectionHead = ({ label, title, lede, light = false, row = false }) 
 
 export const quote = (text, by) =>
   '<blockquote class="quote"><p>“' + text + '”</p>' + (by ? "<footer>" + by + "</footer>" : "") + "</blockquote>";
+
+// The party itself, in one card: the emblem, the name and the motto.
+export const emblemCard = ({ label = "The party", light = false }) =>
+  '    <aside class="emblem-card' + (light ? " emblem-card--light" : "") + '" data-reveal>' +
+  '      <p class="emblem-card__label">' + esc(label) + '</p>' +
+  '      <img class="emblem-card__mark" src="{{B}}assets/emblem.svg" alt="The emblem of the Dawn Alliance: a rising sun over the sea, red above and blue below." width="120" height="126">' +
+  '      <p class="emblem-card__word"><span>Dawn</span> <span>Alliance</span></p>' +
+  '      <p class="emblem-card__motto">“" + MOTTO + "”</p>' +
+  '      <p class="emblem-card__note">Founded March 2016, Kélimane · on the ballot in full, never abbreviated.</p>' +
+  '    </aside>';

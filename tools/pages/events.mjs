@@ -40,7 +40,7 @@ const item = (e) =>
 export default {
   out: "events/index.html",
   nav: "events",
-  title: "Events — Dawn Alliance",
+  title: "Events | Dawn Alliance",
   description: "What's on, month by month: the third congress, the manifesto launch, regional rallies and the meetings before the election on 14 February 2027.",
   body: [
     pagehead({
@@ -81,7 +81,7 @@ export default {
     '    <div class="section__head" data-reveal>',
     '      <p class="eyebrow"><span class="eyebrow__mark"></span>Already held</p>',
     '      <h2 class="section__title">The last three months.</h2>',
-    '      <p class="section__lede">Attendance figures are the regional police estimates, which the party publishes as given to it — including where they are lower than the crowd looked.</p>',
+    '      <p class="section__lede">Attendance figures are the regional police estimates, which the party publishes as given to it, including where they are lower than the crowd looked.</p>',
     "    </div>",
     '    <ol class="events events--past">',
     past.map(item).join("\n"),

@@ -1,6 +1,6 @@
 # Dawn Alliance
 
-The website of the **Dawn Alliance**, the governing party of the Republic of Solanga — a country that does not exist. Everything here is invented: the party, the president, the regions, the statistics and the portrait. It was built as a demonstration of what a serious political-party site can look like: a record of government, region by region, rather than a campaign poster.
+The website of the **Dawn Alliance**, the governing party of the Republic of Solanga (a country that does not exist), under the slogan *Peace. Progress. Unity.* Everything here is invented: the party, the president, the regions, the statistics and the portrait. It was built as a demonstration of what a serious political-party site can look like: a record of government, region by region, rather than a campaign poster.
 
 Live: <https://fetachino.github.io/dawn-alliance/>
 
@@ -8,23 +8,23 @@ Live: <https://fetachino.github.io/dawn-alliance/>
 
 ## The idea
 
-Most party sites shout. This one is built like an audit. The front page opens on a claim — *the work continues* — and then spends the next ten thousand pixels proving it with dated, sourced, regionally broken-down numbers. The governing party is the client, so the design has to do two jobs at once: look like a government and look like a party.
+Most party sites shout. This one is built like an audit. The front page opens on three words, *peace, progress, unity*, and then spends the next ten thousand pixels proving it with dated, sourced, regionally broken-down numbers. The governing party is the client, so the design has to do two jobs at once: look like a government and look like a party.
 
-The visual language borrows from the West African party emblems that inspired it: a red disc, a rising sun, a river, three stars — flat, bold, printed rather than rendered. Blue and red are used as structural colours, not decoration. Type does most of the work: Archivo at a narrow width for the display sizes, Instrument Serif for the sentences that need a human voice.
+The visual language borrows from the West African party emblems that inspired it: a red disc, a rising sun, a river, three stars: flat, bold, printed rather than rendered. Blue and red are used as structural colours, not decoration. Type does most of the work: Archivo at a narrow width for the display sizes, Instrument Serif for the sentences that need a human voice.
 
 ## Pages
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | The claim, the record, the ledger, the map, the party, the newsroom, the join form |
+| `index.html` | The slogan, the record, the nine-point plan, the channels, the leader's speech, the newsroom, the join form |
 | `about/` | Fourteen organisations, the 2016 founding, the 2021 agreement, a timeline |
-| `leadership/` | The leader and the president, the secretariat, the seven regional chairs |
+| `leadership/` | The leader and the president, the speech to congress, the secretariat, the seven regional chairs |
 | `assembly/` | All 61 members by constituency, searchable, and the 77-seat coalition that supports the government |
 | `wings/` | The women's, youth and students' wings and their organising committees |
-| `manifesto/` | Nine chapters: what was achieved 2022–2026 and what is committed for 2027–2031 |
+| `manifesto/` | Nine chapters: what was achieved 2022-2026 and what is committed for 2027-2031 |
 | `news/` | The newsroom, filterable, and eight full statements, notices and reports |
 | `events/` | The calendar, upcoming and past, and a page per event |
-| `engage/` | All nineteen bureaus, filterable by region, with addresses and hours |
+| `engage/` | All nineteen bureaus, filterable by region, with the map, addresses and hours |
 | `contact/` | The form, the secretariat, the press office, the complaints line |
 | `social/` | The five channels, what each one is for, without inventing any links |
 | `app/` | The member app, a live member-card demo and the four things the app does |
